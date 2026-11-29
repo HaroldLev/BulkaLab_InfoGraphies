@@ -13,7 +13,6 @@
   h1 { font-size: 1.25rem; }
   header .sub { color: #6b5330; font-style: italic; font-size: .82rem; margin-top: 3px; }
   #app { flex: 1; display: flex; gap: 12px; padding: 8px 14px 14px; min-height: 0; }
-  /* ---- rail d'icones a gauche ---- */
   nav#rail { flex: 0 0 96px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding: 4px 2px; }
   .slot { background: #fffaf0; border: 2px solid #d9c48e; border-radius: 14px; cursor: pointer;
     width: 84px; height: 84px; display: flex; align-items: center; justify-content: center;
@@ -23,7 +22,6 @@
   .slot.on::after { content: ""; position: absolute; right: -2px; top: 50%; margin-top: -5px;
     border: 5px solid transparent; border-right-color: #a17a1e; }
   .slot .cnt { position: absolute; bottom: 4px; right: 8px; font-size: .6rem; color: #8a7148; }
-  /* ---- zone principale ---- */
   main { flex: 1; display: flex; flex-direction: column; min-width: 0; gap: 8px; }
   .topbar { display: flex; align-items: center; gap: 12px; background: #fffaf0; border: 1px solid #d9c48e;
     border-radius: 12px; padding: 8px 14px; }
@@ -104,7 +102,23 @@
     if (e.key === "ArrowLeft") show(cur - 1);
     if (e.key === "ArrowRight") show(cur + 1);
   });
-  fetch("fiches/fiches.json").then(r => r.json()).then(build).catch(() => build());
+  const FALLBACK = [{
+    "id": "peche-strangleronce-forever",
+    "file": "fiches/peche-strangleronce-forever.html",
+    "icon": "🎣",
+    "title": "Concours de pêche de Strangleronce",
+    "subtitle": "WoW Forever : règles, carte des bancs, récompenses et stratégie",
+    "date": "2026-11-29",
+    "tags": ["WoW Forever", "Pêche", "Guide"]
+  }];
+  function fallback() { DECK = FALLBACK; build(); }
+  fetch("fiches/fiches.json")
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(build)
+    .catch(() => fetch("/BulkaLab_InfoGraphies/fiches/fiches.json")
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(build)
+      .catch(fallback));
 </script>
 </body>
 </html>
