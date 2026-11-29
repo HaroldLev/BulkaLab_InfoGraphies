@@ -7,78 +7,96 @@
 <style>
   :root { font-family: Georgia, serif; color: #241a09; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #f4ead2; min-height: 100vh; display: flex; flex-direction: column; }
-  header { text-align: center; padding: 26px 16px 10px; }
-  h1 { font-size: 1.6rem; }
-  .sub { color: #6b5330; font-style: italic; margin-top: 5px; font-size: .95rem; }
-  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px 12px; }
-  #deck { display: flex; align-items: center; gap: 14px; max-width: 760px; width: 100%; }
-  .arrow { flex: 0 0 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer;
-    background: linear-gradient(#e6c878, #c8a24a); font-size: 1.5rem; color: #241a09;
-    box-shadow: 0 2px 5px rgba(36,26,9,.25); transition: transform .12s; }
-  .arrow:hover { transform: scale(1.12); }
-  .arrow:disabled { opacity: .3; cursor: default; transform: none; }
-  .fiche { flex: 1; background: #fffaf0; border: 1px solid #d9c48e; border-radius: 16px; padding: 34px 26px;
-    text-align: center; box-shadow: 0 3px 10px rgba(36,26,9,.12); display: none; }
-  .fiche.on { display: block; animation: pop .18s ease-out; }
-  @keyframes pop { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: none;} }
-  .fiche .icon { font-size: 4rem; }
-  .fiche h2 { margin: 12px 0 6px; font-size: 1.35rem; }
-  .fiche .subtitle { color: #6b5330; font-size: .95rem; line-height: 1.4; }
-  .fiche .date { color: #8a7148; font-size: .78rem; margin-top: 10px; }
-  .fiche .tags { margin-top: 12px; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
-  .fiche .tags span { background: #c8a24a; color: #fffaf0; font-size: .72rem; border-radius: 999px; padding: 3px 11px; }
-  .fiche a.open { display: inline-block; margin-top: 20px; background: linear-gradient(#e6c878, #c8a24a); color: #241a09;
-    text-decoration: none; font-weight: bold; padding: 10px 26px; border-radius: 999px; box-shadow: 0 2px 5px rgba(36,26,9,.25); }
-  .fiche a.open:hover { filter: brightness(1.06); }
-  nav.pages { text-align: center; padding: 4px 0 10px; }
-  .pip { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #d9c48e; margin: 0 4px; cursor: pointer; }
-  .pip.on { background: #a17a1e; transform: scale(1.3); }
-  footer { text-align: center; font-size: .75rem; color: #8a7148; padding: 12px; }
-  @media (max-width: 560px) { .arrow { flex-basis: 42px; height: 42px; } .fiche { padding: 26px 16px; } }
+  html, body { height: 100%; }
+  body { background: #f4ead2; display: flex; flex-direction: column; }
+  header { text-align: center; padding: 12px 16px 8px; }
+  h1 { font-size: 1.25rem; }
+  header .sub { color: #6b5330; font-style: italic; font-size: .82rem; margin-top: 3px; }
+  #app { flex: 1; display: flex; gap: 12px; padding: 8px 14px 14px; min-height: 0; }
+  /* ---- rail d'icones a gauche ---- */
+  nav#rail { flex: 0 0 96px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding: 4px 2px; }
+  .slot { background: #fffaf0; border: 2px solid #d9c48e; border-radius: 14px; cursor: pointer;
+    width: 84px; height: 84px; display: flex; align-items: center; justify-content: center;
+    font-size: 2.1rem; position: relative; transition: transform .12s, border-color .12s; flex: 0 0 auto; }
+  .slot:hover { transform: scale(1.06); }
+  .slot.on { border-color: #a17a1e; box-shadow: 0 0 0 3px #e6c878; }
+  .slot.on::after { content: ""; position: absolute; right: -2px; top: 50%; margin-top: -5px;
+    border: 5px solid transparent; border-right-color: #a17a1e; }
+  .slot .cnt { position: absolute; bottom: 4px; right: 8px; font-size: .6rem; color: #8a7148; }
+  /* ---- zone principale ---- */
+  main { flex: 1; display: flex; flex-direction: column; min-width: 0; gap: 8px; }
+  .topbar { display: flex; align-items: center; gap: 12px; background: #fffaf0; border: 1px solid #d9c48e;
+    border-radius: 12px; padding: 8px 14px; }
+  .topbar .title { font-weight: bold; font-size: 1.02rem; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar .pos { color: #8a7148; font-size: .78rem; white-space: nowrap; }
+  .topbar button.arr { width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer; flex: 0 0 auto;
+    background: linear-gradient(#e6c878, #c8a24a); font-size: 1.15rem; color: #241a09; }
+  .topbar button.arr:disabled { opacity: .3; cursor: default; }
+  .topbar a.open { background: linear-gradient(#e6c878, #c8a24a); color: #241a09; text-decoration: none;
+    font-weight: bold; font-size: .8rem; padding: 9px 16px; border-radius: 999px; white-space: nowrap; }
+  .stage { flex: 1; background: #fffaf0; border: 1px solid #d9c48e; border-radius: 14px; overflow: hidden; position: relative; }
+  .stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .stage .empty { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    color: #8a7148; font-style: italic; }
+  footer { text-align: center; font-size: .72rem; color: #8a7148; padding: 6px; }
+  @media (max-width: 640px) {
+    #app { flex-direction: column; }
+    nav#rail { flex: 0 0 auto; flex-direction: row; overflow-x: auto; overflow-y: hidden; }
+    .slot { width: 68px; height: 68px; font-size: 1.7rem; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>📜 Infographies de Harold</h1>
-  <p class="sub">Une fiche par page — flèches ← → pour naviguer</p>
+  <p class="sub">Une icône par fiche à gauche — cliquez ou flèches ← →</p>
 </header>
-<main><div id="deck">
-  <button class="arrow" id="prev" title="Fiche précédente">←</button>
-  <div id="cards" style="flex:1;"></div>
-  <button class="arrow" id="next" title="Fiche suivante">→</button>
-</div></main>
-<nav class="pages" id="pips"></nav>
-<footer>Galeries d'infographies générées avec Vibe · Faites tourner les flèches !</footer>
+<div id="app">
+  <nav id="rail"></nav>
+  <main>
+    <div class="topbar">
+      <button class="arr" id="prev" title="Fiche précédente">←</button>
+      <div class="title" id="ftitle"></div>
+      <div class="pos" id="fpos"></div>
+      <button class="arr" id="next" title="Fiche suivante">→</button>
+      <a class="open" id="fopen" target="_blank" href="#">Ouvrir en plein écran ↗</a>
+    </div>
+    <div class="stage">
+      <iframe id="frame" title="Fiche"></iframe>
+      <div class="empty" id="empty">Sélectionnez une fiche à gauche</div>
+    </div>
+  </main>
+</div>
+<footer>Galerie générée avec Vibe · les fiches sont dans <code>fiches/</code>, le catalogue dans <code>fiches/fiches.json</code></footer>
 <script>
   let DECK = [];
-  fetch("fiches/fiches.json").then(r => r.json()).then(build).catch(() => {
-    DECK = [{ id:"erreur", file:"#", icon:"\u26a0\ufe0f", title:"fiches.json introuvable", subtitle:"Ouvrez la galerie depuis un serveur (GitHub Pages ou en local)", date:"", tags:[] }];
-    build();
-  });
-  const cardsEl = document.getElementById("cards"), pipsEl = document.getElementById("pips");
-  let cur = 0;
+  let cur = -1;
+  const rail = document.getElementById("rail");
   function build() {
-  DECK.forEach((f, i) => {
-    const d = document.createElement("div");
-    d.className = "fiche";
-    d.innerHTML = '<div class="icon">' + f.icon + '</div><h2>' + f.title + '</h2>'
-      + '<p class="subtitle">' + f.subtitle + '</p><div class="date">Ajoutée le ' + f.date + '</div>'
-      + '<div class="tags">' + f.tags.map(t => '<span>' + t + '</span>').join('') + '</div>'
-      + '<a class="open" href="' + f.file + '" target="_blank">Ouvrir la fiche →</a>';
-    cardsEl.appendChild(d);
-    const p = document.createElement("span");
-    p.className = "pip" + (i === 0 ? " on" : "");
-    p.title = f.title;
-    p.onclick = () => show(i);
-    pipsEl.appendChild(p);
-  });
+    rail.innerHTML = "";
+    DECK.forEach((f, i) => {
+      const b = document.createElement("div");
+      b.className = "slot";
+      b.title = f.title;
+      b.innerHTML = f.icon + '<span class="cnt">' + (i + 1) + "</span>";
+      b.onclick = () => show(i);
+      rail.appendChild(b);
+    });
+    show(DECK.length ? 0 : -1);
+  }
   function show(i) {
     cur = Math.max(0, Math.min(DECK.length - 1, i));
-    document.querySelectorAll(".fiche").forEach((el, j) => el.classList.toggle("on", j === cur));
-    document.querySelectorAll(".pip").forEach((el, j) => el.classList.toggle("on", j === cur));
-    document.getElementById("prev").disabled = cur === 0;
-    document.getElementById("next").disabled = cur === DECK.length - 1;
+    const ok = DECK.length > 0;
+    document.querySelectorAll(".slot").forEach((el, j) => el.classList.toggle("on", ok && j === cur));
+    document.getElementById("prev").disabled = !ok || cur === 0;
+    document.getElementById("next").disabled = !ok || cur === DECK.length - 1;
+    document.getElementById("ftitle").textContent = ok ? DECK[cur].title : "Aucune fiche";
+    document.getElementById("fpos").textContent = ok ? (cur + 1) + " / " + DECK.length : "";
+    document.getElementById("fopen").style.display = ok ? "inline-block" : "none";
+    document.getElementById("fopen").href = ok ? DECK[cur].file : "#";
+    document.getElementById("frame").style.display = ok ? "block" : "none";
+    document.getElementById("empty").style.display = ok ? "none" : "flex";
+    if (ok) document.getElementById("frame").src = DECK[cur].file;
   }
   document.getElementById("prev").onclick = () => show(cur - 1);
   document.getElementById("next").onclick = () => show(cur + 1);
@@ -86,8 +104,7 @@
     if (e.key === "ArrowLeft") show(cur - 1);
     if (e.key === "ArrowRight") show(cur + 1);
   });
-  show(0);
-  }
+  fetch("fiches/fiches.json").then(r => r.json()).then(build).catch(() => build());
 </script>
 </body>
 </html>
