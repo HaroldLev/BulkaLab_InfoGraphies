@@ -112,12 +112,12 @@
     "tags": ["WoW Forever", "Pêche", "Guide"]
   }];
   function fallback() { DECK = FALLBACK; build(); }
-  fetch("fiches/fiches.json")
+  fetch("fiches/fiches.json?v=2")
     .then(r => r.ok ? r.json() : Promise.reject())
-    .then(build)
-    .catch(() => fetch("/BulkaLab_InfoGraphies/fiches/fiches.json")
+    .then(data => { DECK = data; build(); })
+    .catch(() => fetch("/BulkaLab_InfoGraphies/fiches/fiches.json?v=2")
       .then(r => r.ok ? r.json() : Promise.reject())
-      .then(build)
+      .then(data => { DECK = data; build(); })
       .catch(fallback));
 </script>
 </body>
