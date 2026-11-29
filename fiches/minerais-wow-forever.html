@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Minerais : où farmer chaque type — WoW Forever</title>
+<style>
+  :root { font-family: Georgia, serif; color: #241a09; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f4ead2; padding: 24px 16px 40px; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  header { text-align: center; padding: 18px 10px 6px; }
+  h1 { font-size: 1.8rem; }
+  .sub { color: #6b5330; font-style: italic; margin-top: 6px; }
+  .rule { height: 3px; background: linear-gradient(90deg, transparent, #c8a24a, transparent); margin: 14px auto 20px; max-width: 420px; }
+  h2 { font-size: 1.1rem; margin: 26px 0 10px; display: flex; align-items: center; gap: 8px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: #c8a24a; opacity: .5; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .card { background: #fffaf0; border: 1px solid #d9c48e; border-radius: 10px; padding: 14px 10px; text-align: center; }
+  .big { font-size: 1.6rem; font-weight: bold; }
+  .big.gold { color: #a17a1e; }
+  .lbl { font-size: .8rem; color: #6b5330; margin-top: 4px; line-height: 1.35; }
+  .timeline { display: flex; border-radius: 8px; overflow: hidden; height: 64px; border: 1px solid #d9c48e; }
+  .tl-seg { display: flex; flex-direction: column; justify-content: center; padding: 4px 5px; color: #fffaf0; }
+  .tl-seg + .tl-seg { border-left: 2px solid #fffaf0; }
+  .tl-top { font-weight: bold; font-size: .78rem; }
+  .tl-sub { font-size: .62rem; opacity: .9; line-height: 1.2; margin-top: 2px; }
+  .ores { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .ore { background: #fffaf0; border: 1px solid #d9c48e; border-radius: 12px; padding: 12px 14px; position: relative; }
+  .orehead { display: flex; gap: 10px; align-items: center; }
+  .onm { font-weight: bold; font-size: .95rem; }
+  .osk { font-size: .74rem; color: #a17a1e; font-weight: bold; }
+  .oz { font-size: .82rem; color: #6b5330; margin-top: 8px; line-height: 1.45; }
+  .onote { font-size: .74rem; color: #8a7148; margin-top: 6px; line-height: 1.4; border-top: 1px dashed #d9c48e; padding-top: 6px; }
+  .owl { font-size: .7rem; color: #7a5a14; }
+  .warn { background: #fdf3e3; border: 1px solid #c8a24a; border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .88rem; }
+  .tips { list-style: none; display: grid; gap: 8px; }
+  .tips li { background: #fffaf0; border: 1px solid #d9c48e; border-radius: 10px; padding: 10px 14px; font-size: .88rem; line-height: 1.45; }
+  .tips li::before { content: "💡 "; }
+  .term { border-bottom: 2px dotted #a17a1e; cursor: pointer; color: #7a5a14; font-weight: bold; }
+  footer { margin-top: 26px; font-size: .75rem; color: #8a7148; text-align: center; line-height: 1.6; border-top: 1px solid #d9c48e; padding-top: 12px; }
+  footer a { color: #7a5a14; }
+  #modal { position: fixed; inset: 0; background: rgba(36,26,9,.5); display: none; align-items: center; justify-content: center; padding: 20px; }
+  #modal.on { display: flex; }
+  #modal .box { background: #fffaf0; border: 2px solid #c8a24a; border-radius: 12px; max-width: 420px; padding: 18px 20px; }
+  #modal .box h3 { font-size: 1rem; margin-bottom: 6px; }
+  #modal .box p { font-size: .86rem; color: #6b5330; line-height: 1.5; }
+  #modal .box button { margin-top: 12px; background: #c8a24a; color: #fffaf0; border: none; border-radius: 999px; padding: 6px 18px; font-family: Georgia; cursor: pointer; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>⛏️ Minerais : où farmer chaque type</h1>
+    <p class="sub">WoW Forever — du cuivre au riche thorium</p>
+    <div class="rule"></div>
+  </header>
+
+  <h2>⚡ L'essentiel</h2>
+  <div class="cards">
+    <div class="card"><div class="big gold">1</div><div class="lbl">Minage requis pour le cuivre : on commence dès le niveau 1</div></div>
+    <div class="card"><div class="big">6</div><div class="lbl">paliers de zones de 1 à 300</div></div>
+    <div class="card"><div class="big gold">200</div><div class="lbl">Minage à avoir pour apprendre Artisan (plafond 300)</div></div>
+    <div class="card"><div class="big">300</div><div class="lbl">plafond du métier (seuil Forever vérifié sur le client)</div></div>
+  </div>
+
+  <h2>🕐 La progression en une frise</h2>
+  <div class="card" style="padding:16px;">
+    <div class="timeline">
+      <div class="tl-seg" style="flex:65; background:#8ec44a;"><div class="tl-top">1–65</div><div class="tl-sub">Cuivre · zones de départ</div></div>
+      <div class="tl-seg" style="flex:60; background:#7fb3d5;"><div class="tl-top">65–125</div><div class="tl-sub">Étain (+ argent dès 75)</div></div>
+      <div class="tl-seg" style="flex:50; background:#9d9d9d;"><div class="tl-top">125–175</div><div class="tl-sub">Fer (+ or dès 155)</div></div>
+      <div class="tl-seg" style="flex:70; background:#c8a24a;"><div class="tl-top">175–245</div><div class="tl-sub">Mithril (+ vrai-argent 230)</div></div>
+      <div class="tl-seg" style="flex:30; background:#a17a1e;"><div class="tl-top">245–275</div><div class="tl-sub">Petit thorium</div></div>
+      <div class="tl-seg" style="flex:25; background:#8a1616;"><div class="tl-top">275–300</div><div class="tl-sub">Riche thorium</div></div>
+    </div>
+
+    <p style="font-size:.74rem;color:#6b5330;margin-top:8px;">Longueur proportionnelle aux paliers. Chaque minerai garde sa compétence de Classic dans Forever.</p>
+  </div>
+
+  <h2>🪨 Les 9 types, minerai par minerai</h2>
+  <div class="ores">
+    <div class="ore">
+      <div class="orehead"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_ore_copper_01.jpg" alt="Filon de cuivre" style="width:40px;height:40px;border-radius:8px;border:1px solid #d9c48e;"/><div><div class="onm">Filon de cuivre</div><div class="osk">Minage 1</div></div></div>
+      <div class="oz">Elwynn · Durotar · Mulgore · Tirisfal · Sombrivage · Dun Morogh</div>
+      <div class="onote">La fonte du cuivre devient grise à 70.</div>
+      <a class="owl" href="https://www.wowhead.com/classic/item=2770/copper-ore" target="_blank">Wowhead ↗</a>
+    </div>
+    <div class="ore">
+      <div class="orehead"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_ore_tin_01.jpg" alt="Filon d'étain" style="width:40px;height:40px;border-radius:8px;border:1px solid #d9c48e;"/><div><div class="onm">Filon d'étain</div><div class="osk">Minage 65</div></div></div>
+      <div class="oz">Tarides · Carmines · Contreforts de Hautebrande · Orneval</div>
+      <div class="onote">La fonte de l'étain devient grise à 75.</div>
+      <a class="owl" href="https://www.wowhead.com/classic/item=2771/tin-ore" target="_blank">Wowhead ↗</a>
+    </div>
+    <div class="ore">
+      <div class="orehead"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_ingot_bronze.jpg" alt="Bronze (fonte)" style="width:40px;height:40px;border-radius:8px;border:1px solid #d9c48e;"/><div><div class="onm">Bronze (fonte)</div><div class="osk">Minage 65</div></div></div>
+      <div class="oz">1 Barre de cuivre + 1 Barre d'étain = 2 Barres de bronze</div>
+      <div class="onote">Rendement x2 : comparez les prix cuivre + étain vs bronze à l'HdV.</div>
+      <a class="owl" href="https://www.wowhead.com/classic/item=2841/bronze-bar" target="_blank">Wowhead ↗</a>
+    </div>
+    <div class="ore">
+      <div class="orehead"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_stone_15.jpg" alt="Filon d'argent" style="width:40px;height:40px;border-radius:8px;border:1px solid #d9c48e;"/><div><div class="onm">Filon d'argent</div><div class="osk">Minage 75</div></div></div>
+      <div class="oz">Apparaît rarement dans les zones d'étain</div>
+      <div class="onote">La fonte de l'argent devient grise à 125.</div>
+      <a class="owl" href="https://www.wowhead.com/classic/item=2774/silver-ore" target="_blank">Wowhead ↗</a>
+    </div>
+    <div class="ore">
+      <div class="orehead"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_ore_iron_01.jpg" alt="Gisement de fer" style="width:40px;height:40px;border-radius:8px;border:1px solid #d9c48e;"/><div><div class="onm">Gisement de fer</div><div class="osk">Minage 125</div></div></div>
+      <div class="oz">Hautes-terres d'Arathi · Mille pointes · Désolace</div>
+      <div class="onote">La fonte du fer devient grise à 140.</div>
+      <a class="owl" href="https://www.wowhead.com/classic/item=2772/iron-ore" target="_blank">Wowhead ↗</a>
+    </div>
+    <div class="ore">
+      <div class="orehead"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_ore_gold_01.jpg" alt="Filon d'or" style="width:40px;height:40px;border-radius:8px;border:1px solid #d9c48e;"/><div><div class="onm">Filon d'or</div><div class="osk">Minage 155</div></div></div>
+      <div class="oz">Apparaît rarement dans les zones de fer</div>
+      <div class="onote">La fonte de l'or devient grise à 185.</div>
+      <a class="owl" href="https://www.wowhead.com/classic/item=2775/gold-ore" target="_blank">Wowhead ↗</a>
+    </div>
+    <div class="ore">
+      <div class="orehead"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_ore_mithril_02.jpg" alt="Gisement de mithril" style="width:40px;height:40px;border-radius:8px;border:1px solid #d9c48e;"/><div><div class="onm">Gisement de mithril</div><div class="osk">Minage 175</div></div></div>
+      <div class="oz">Hinterlands · Tanaris · Cratère d'Un'Goro · Gangrebois</div>
+      <div class="onote">Pensez à apprendre Artisan dès 200 pour dépasser 225.</div>
+      <a class="owl" href="https://www.wowhead.com/classic/item=3858/mithril-ore" target="_blank">Wowhead ↗</a>
+    </div>
+    <div class="ore">
+      <div class="orehead"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_ore_truesilver_01.jpg" alt="Gisement de vrai-argent" style="width:40px;height:40px;border-radius:8px;border:1px solid #d9c48e;"/><div><div class="onm">Gisement de vrai-argent</div><div class="osk">Minage 230</div></div></div>
+      <div class="oz">Apparaît rarement dans les zones de mithril</div>
+      <div class="onote">Ne confondez pas son seuil (230) avec celui du filon d'or (155).</div>
+      <a class="owl" href="https://www.wowhead.com/classic/item=7911/truesilver-ore" target="_blank">Wowhead ↗</a>
+    </div>
+    <div class="ore">
+      <div class="orehead"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_ore_thorium_01.jpg" alt="Thorium (petit filon)" style="width:40px;height:40px;border-radius:8px;border:1px solid #d9c48e;"/><div><div class="onm">Thorium (petit filon)</div><div class="osk">Minage 245</div></div></div>
+      <div class="oz">Terres foudroyées · Gangrebois · Cratère d'Un'Goro</div>
+      <div class="onote">Le Riche filon de thorium demande 275 : Berceau-de-l'Hiver, Maleterres de l'Est, Steppes Ardentes.</div>
+      <a class="owl" href="https://www.wowhead.com/classic/item=10620/thorium-ore" target="_blank">Wowhead ↗</a>
+    </div>
+  </div>
+
+  <div class="warn">⚠️ <b>Trois pièges :</b> le <span class="term" data-def="bronze">bronze</span> ne se mine pas (fonte uniquement) ; entre la fonte du fer grise (140) et l'or appris (155), seuls les filons font progresser ; un bonus de compétence permet de récolter un filon difficile mais ne remplace pas les points de base des filons.</div>
+
+  <h2>💡 Astuces de tournée</h2>
+  <ul class="tips">
+    <li><span class="term" data-def="pioche">Pioche</span> dans les sacs + <span class="term" data-def="gisements">Découverte de gisements</span> sur la minimap : les deux indispensables avant de partir.</li>
+    <li>Longez les reliefs et les secteurs rocheux ; jetez un œil aux entrées de grottes en passant.</li>
+    <li>Zone bondée de mineurs ? Changez de boucle ou de région plutôt que d'attendre les réapparitions.</li>
+    <li>Prévoyez de la place : pierres et gemmes accompagnent les minerais.</li>
+    <li>La <span class="term" data-def="fonte">fonte</span> complète les points quand la recette n'est pas grise (bronze rentable : 1+1 = 2 barres).</li>
+  </ul>
+
+  <footer>
+    Sources : JudgeHype, « Minage de 1 à 300 » (29/10/2026) · classicwowforever.com, parcours de leveling · Method.gg, Mining Guide.<br/>
+    Compétences issues du client Forever (build 1.60.1). Zones d'apparition : itinéraires Classic, à comparer en jeu.
+  </footer>
+</main>
+
+<div id="modal" role="dialog"><div class="box"><h3 id="mTitle"></h3><p id="mBody"></p><button onclick="document.getElementById('modal').classList.remove('on')">Fermer</button></div></div>
+<script>
+  const defs = {
+    pioche: ["Pioche de mineur", "Outil obligatoire pour récolter un filon. Achetable auprès des fournisseurs des premières zones, à garder en permanence dans les sacs."],
+    gisements: ["Découverte de gisements", "Sort passif du mineur qui affiche les filons (points jaunes) sur la minimap. Activez-le avant chaque tournée."],
+    fonte: ["Fonte", "Transformer le minerai en barres près d'une forge. Sur Forever, étain et fer deviennent gris vite (75/140) et mithril/thorium dès l'apprentissage : la fonte aide surtout pour cuivre, bronze, argent et or."],
+    bronze: ["Bronze", "Aucun filon de bronze n'existe : il faut 1 Barre de cuivre + 1 Barre d'étain pour 2 Barres de bronze. Monture rentable pour la Forge et l'Ingénierie."]
+  };
+  document.querySelectorAll(".term").forEach(el => el.addEventListener("click", () => {
+    const [t, b] = defs[el.dataset.def];
+    document.getElementById("mTitle").textContent = t;
+    document.getElementById("mBody").textContent = b;
+    document.getElementById("modal").classList.add("on");
+  }));
+  document.getElementById("modal").addEventListener("click", e => e.target.id === "modal" && e.target.classList.remove("on"));
+</script>
+</body>
+</html>

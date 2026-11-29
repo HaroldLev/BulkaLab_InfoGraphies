@@ -6,10 +6,15 @@
     "title": "Concours de pêche de Strangleronce",
     "subtitle": "WoW Forever : règles, carte des bancs, récompenses et stratégie",
     "date": "2026-11-29",
-    "tags": [
-      "WoW Forever",
-      "Pêche",
-      "Guide"
-    ]
+    "tags": ["WoW Forever", "Pêche", "Guide"]
+  },
+  {
+    "id": "minerais-wow-forever",
+    "file": "fiches/minerais-wow-forever.html",
+    "icon": "⛏️",
+    "title": "Minerais : où farmer chaque type",
+    "subtitle": "Du cuivre au riche thorium : seuils, zones et astuces de tournée",
+    "date": "2026-11-29",
+    "tags": ["WoW Forever", "Minage", "Guide"]
   }
 ]
