@@ -1,0 +1,3 @@
+# BulkaLab InfoGraphies
+
+Galerie paginee des infographies generees avec Vibe. En cours de deploiement...
