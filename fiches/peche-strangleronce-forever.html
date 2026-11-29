@@ -80,7 +80,11 @@
 
   #modal { position: fixed; inset: 0; background: rgba(36,26,9,.5); display: none; align-items: center; justify-content: center; padding: 20px; }
   #modal.on { display: flex; }
-  #modal .box { background: #fffaf0; border: 2px solid #c8a24a; border-radius: 12px; max-width: 420px; padding: 18px 20px; }
+  #modal .box { background: #fffaf0; border: 2px solid #c8a24a; border-radius: 12px; max-width: 900px; width: 94vw; padding: 18px 20px; max-height: 92vh; overflow-y: auto; }
+  .mframe { margin-top: 12px; }
+  #mFrame { width: 100%; height: 58vh; border: 1px solid #d9c48e; border-radius: 8px; background: #fff; }
+  .mnote { font-size: .7rem; color: #8a7148; margin-top: 6px; text-align: center; }
+  .mnote a { color: #7a5a14; }
   #modal .box h3 { font-size: 1rem; margin-bottom: 6px; }
   #modal .box p { font-size: .88rem; color: #6b5330; line-height: 1.5; }
   #modal .box button { margin-top: 12px; background: #c8a24a; color: #fffaf0; border: none; border-radius: 999px; padding: 6px 18px; font-family: Georgia; font-size: .85rem; cursor: pointer; }
@@ -239,8 +243,11 @@
 <div id="modal" role="dialog"><div class="box">
   <div class="mhead"><img id="mIcon" src="" alt="" style="display:none"/><div><h3 id="mTitle"></h3><div class="mtype" id="mType"></div></div></div>
   <p id="mBody"></p>
-  <a class="mlink" id="mLink" href="" target="_blank" style="display:none">&rarr; Voir sur Wowhead</a>
-  <button onclick="document.getElementById('modal').classList.remove('on')">Fermer</button>
+  <div class="mframe" id="mframe" style="display:none;">
+    <iframe id="mFrame" referrerpolicy="no-referrer" title="Page Wowhead"></iframe>
+    <div class="mnote">Page Wowhead intégrée. Si elle reste blanche (Wowhead refuse parfois l'intégration), <a id="mLink" href="#" target="_blank">ouvrez-la dans un onglet ↗</a></div>
+  </div>
+  <button onclick="document.getElementById('modal').classList.remove('on')" style="margin-top:12px;">Fermer</button>
 </div></div>
 
 <script>
@@ -272,9 +279,11 @@
     document.getElementById("mTitle").textContent = title;
     document.getElementById("mType").textContent = type || "";
     document.getElementById("mBody").textContent = body;
-    const mi = document.getElementById("mIcon"), ml = document.getElementById("mLink");
+    const mi = document.getElementById("mIcon"), ml = document.getElementById("mLink"),
+          mf = document.getElementById("mFrame"), mfr = document.getElementById("mframe");
     if (icon) { mi.src = icon; mi.style.display = "block"; } else { mi.style.display = "none"; }
-    if (link) { ml.href = link; ml.style.display = "inline-block"; } else { ml.style.display = "none"; }
+    if (link) { ml.href = link; mfr.style.display = "block"; mf.src = link; }
+    else { ml.href = "#"; mfr.style.display = "none"; mf.src = "about:blank"; }
     document.getElementById("modal").classList.add("on");
   }
   document.querySelectorAll(".wht").forEach(el => el.addEventListener("click", () => {
