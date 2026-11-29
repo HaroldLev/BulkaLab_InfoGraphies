@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Infographies de Harold</title>
+<style>
+  :root { font-family: Georgia, serif; color: #241a09; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f4ead2; min-height: 100vh; display: flex; flex-direction: column; }
+  header { text-align: center; padding: 26px 16px 10px; }
+  h1 { font-size: 1.6rem; }
+  .sub { color: #6b5330; font-style: italic; margin-top: 5px; font-size: .95rem; }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px 12px; }
+  #deck { display: flex; align-items: center; gap: 14px; max-width: 760px; width: 100%; }
+  .arrow { flex: 0 0 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer;
+    background: linear-gradient(#e6c878, #c8a24a); font-size: 1.5rem; color: #241a09;
+    box-shadow: 0 2px 5px rgba(36,26,9,.25); transition: transform .12s; }
+  .arrow:hover { transform: scale(1.12); }
+  .arrow:disabled { opacity: .3; cursor: default; transform: none; }
+  .fiche { flex: 1; background: #fffaf0; border: 1px solid #d9c48e; border-radius: 16px; padding: 34px 26px;
+    text-align: center; box-shadow: 0 3px 10px rgba(36,26,9,.12); display: none; }
+  .fiche.on { display: block; animation: pop .18s ease-out; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: none;} }
+  .fiche .icon { font-size: 4rem; }
+  .fiche h2 { margin: 12px 0 6px; font-size: 1.35rem; }
+  .fiche .subtitle { color: #6b5330; font-size: .95rem; line-height: 1.4; }
+  .fiche .date { color: #8a7148; font-size: .78rem; margin-top: 10px; }
+  .fiche .tags { margin-top: 12px; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+  .fiche .tags span { background: #c8a24a; color: #fffaf0; font-size: .72rem; border-radius: 999px; padding: 3px 11px; }
+  .fiche a.open { display: inline-block; margin-top: 20px; background: linear-gradient(#e6c878, #c8a24a); color: #241a09;
+    text-decoration: none; font-weight: bold; padding: 10px 26px; border-radius: 999px; box-shadow: 0 2px 5px rgba(36,26,9,.25); }
+  .fiche a.open:hover { filter: brightness(1.06); }
+  nav.pages { text-align: center; padding: 4px 0 10px; }
+  .pip { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #d9c48e; margin: 0 4px; cursor: pointer; }
+  .pip.on { background: #a17a1e; transform: scale(1.3); }
+  footer { text-align: center; font-size: .75rem; color: #8a7148; padding: 12px; }
+  @media (max-width: 560px) { .arrow { flex-basis: 42px; height: 42px; } .fiche { padding: 26px 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>📜 Infographies de Harold</h1>
+  <p class="sub">Une fiche par page — flèches ← → pour naviguer</p>
+</header>
+<main><div id="deck">
+  <button class="arrow" id="prev" title="Fiche précédente">←</button>
+  <div id="cards" style="flex:1;"></div>
+  <button class="arrow" id="next" title="Fiche suivante">→</button>
+</div></main>
+<nav class="pages" id="pips"></nav>
+<footer>Galeries d'infographies générées avec Vibe · Faites tourner les flèches !</footer>
+<script>
+  let DECK = [];
+  fetch("fiches/fiches.json").then(r => r.json()).then(build).catch(() => {
+    DECK = [{ id:"erreur", file:"#", icon:"\u26a0\ufe0f", title:"fiches.json introuvable", subtitle:"Ouvrez la galerie depuis un serveur (GitHub Pages ou en local)", date:"", tags:[] }];
+    build();
+  });
+  const cardsEl = document.getElementById("cards"), pipsEl = document.getElementById("pips");
+  let cur = 0;
+  function build() {
+  DECK.forEach((f, i) => {
+    const d = document.createElement("div");
+    d.className = "fiche";
+    d.innerHTML = '<div class="icon">' + f.icon + '</div><h2>' + f.title + '</h2>'
+      + '<p class="subtitle">' + f.subtitle + '</p><div class="date">Ajoutée le ' + f.date + '</div>'
+      + '<div class="tags">' + f.tags.map(t => '<span>' + t + '</span>').join('') + '</div>'
+      + '<a class="open" href="' + f.file + '" target="_blank">Ouvrir la fiche →</a>';
+    cardsEl.appendChild(d);
+    const p = document.createElement("span");
+    p.className = "pip" + (i === 0 ? " on" : "");
+    p.title = f.title;
+    p.onclick = () => show(i);
+    pipsEl.appendChild(p);
+  });
+  function show(i) {
+    cur = Math.max(0, Math.min(DECK.length - 1, i));
+    document.querySelectorAll(".fiche").forEach((el, j) => el.classList.toggle("on", j === cur));
+    document.querySelectorAll(".pip").forEach((el, j) => el.classList.toggle("on", j === cur));
+    document.getElementById("prev").disabled = cur === 0;
+    document.getElementById("next").disabled = cur === DECK.length - 1;
+  }
+  document.getElementById("prev").onclick = () => show(cur - 1);
+  document.getElementById("next").onclick = () => show(cur + 1);
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+  show(0);
+  }
+</script>
+</body>
+</html>

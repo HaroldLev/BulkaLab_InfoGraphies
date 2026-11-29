@@ -1,0 +1,311 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Concours de pêche de Strangleronce — WoW Forever</title>
+<style>
+  :root { font-family: Georgia, serif; color: #241a09; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f4ead2; padding: 24px 16px 40px; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  header { text-align: center; padding: 18px 10px 6px; }
+  h1 { font-size: 1.9rem; color: #241a09; }
+  .sub { color: #6b5330; font-style: italic; margin-top: 6px; font-size: 1rem; }
+  .rule { height: 3px; background: linear-gradient(90deg, transparent, #c8a24a, transparent); margin: 14px auto 20px; max-width: 420px; }
+
+  h2 { font-size: 1.15rem; color: #241a09; margin: 26px 0 10px; display: flex; align-items: center; gap: 8px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: #c8a24a; opacity: .5; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .card { background: #fffaf0; border: 1px solid #d9c48e; border-radius: 10px; padding: 14px 10px; text-align: center; box-shadow: 0 1px 3px rgba(36,26,9,.08); }
+  .big { font-size: 1.7rem; font-weight: bold; color: #241a09; }
+  .big.gold { color: #a17a1e; }
+  .lbl { font-size: .82rem; color: #6b5330; margin-top: 4px; line-height: 1.35; }
+
+  .steps { counter-reset: step; display: grid; gap: 10px; }
+  .step { display: flex; align-items: flex-start; gap: 12px; background: #fffaf0; border: 1px solid #d9c48e; border-radius: 10px; padding: 12px 14px; }
+  .num { counter-increment: step; flex: 0 0 34px; height: 34px; border-radius: 50%; background: linear-gradient(#e6c878, #c8a24a); color: #241a09; font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; box-shadow: inset 0 -2px 3px rgba(0,0,0,.15); }
+  .num::before { content: counter(step); }
+  .step h3 { font-size: .98rem; }
+  .step p { font-size: .85rem; color: #6b5330; margin-top: 3px; line-height: 1.4; }
+
+  .warn { background: #fdf3e3; border: 1px solid #c8a24a; border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .9rem; }
+  .warn b { color: #8a1616; }
+
+  .rewards { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .rwd { background: #fffaf0; border: 1px solid #d9c48e; border-radius: 10px; padding: 12px 8px; text-align: center; }
+  .rwd .ic { font-size: 1.6rem; }
+  .rwd .nm { font-weight: bold; font-size: .85rem; margin-top: 4px; line-height: 1.3; }
+  .rwd .tag { display: inline-block; margin-top: 6px; font-size: .72rem; background: #c8a24a; color: #fffaf0; border-radius: 999px; padding: 2px 9px; }
+
+  .bar { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .bar .track { flex: 1; height: 16px; background: #e8d9b5; border-radius: 999px; overflow: hidden; }
+  .bar .fill { height: 100%; background: linear-gradient(90deg, #c8a24a, #e6c878); border-radius: 999px; }
+  .bar .vl { font-size: .82rem; color: #6b5330; white-space: nowrap; }
+
+  .timeline { display: flex; border-radius: 8px; overflow: hidden; height: 74px; border: 1px solid #d9c48e; }
+  .tl-seg { display: flex; flex-direction: column; justify-content: center; padding: 4px 6px; color: #fffaf0; }
+  .tl-seg + .tl-seg { border-left: 2px solid #fffaf0; }
+  .tl-top { font-weight: bold; font-size: .8rem; }
+  .tl-lbl { font-size: .68rem; line-height: 1.25; }
+  .tl-sub { font-size: .62rem; opacity: .85; line-height: 1.2; margin-top: 2px; }
+  .hbar { margin: 8px 0; }
+  .h-fill { height: 26px; border-radius: 6px; display: flex; align-items: center; padding: 0 10px; color: #241a09; font-size: .8rem; font-weight: bold; min-width: max-content; }
+  .rwd .nm a { color: #7a5a14; text-decoration: none; border-bottom: 1px dotted #a17a1e; }
+  .wht { color: #7a5a14; font-weight: bold; cursor: pointer; border-bottom: 1px dotted #a17a1e; }
+  .wht:hover { color: #a17a1e; }
+  .mapholder { position: relative; border-radius: 10px; overflow: hidden; border: 2px solid #c8a24a; box-shadow: 0 2px 6px rgba(36,26,9,.2); }
+  .mapholder img.map { width: 100%; display: block; }
+  .dot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; cursor: pointer; border: 2px solid #fffaf0; box-shadow: 0 1px 3px rgba(36,26,9,.4); transition: transform .12s; }
+  .dot:hover { transform: scale(1.5); z-index: 5; }
+  .dot.b { background: #2f6fb3; }
+  .dot.y { background: #d8b325; }
+  .mleg { display: flex; gap: 16px; justify-content: center; font-size: .78rem; color: #6b5330; margin-top: 8px; flex-wrap: wrap; }
+  .mleg span { display: inline-flex; align-items: center; gap: 5px; }
+  .kdot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid #fffaf0; }
+  #modal .box .mhead { display: flex; gap: 12px; align-items: center; }
+  #modal .box .mhead img { width: 40px; height: 40px; border-radius: 8px; border: 1px solid #d9c48e; }
+  #modal .box .mtype { font-size: .75rem; color: #8a7148; margin-top: 2px; }
+  #modal .box a.mlink { display: inline-block; margin-top: 10px; color: #7a5a14; font-size: .82rem; }
+
+  .tips { list-style: none; display: grid; gap: 8px; }
+  .tips li { background: #fffaf0; border: 1px solid #d9c48e; border-radius: 10px; padding: 10px 14px; font-size: .9rem; line-height: 1.45; }
+  .tips li::before { content: "💡 "; }
+
+  .term { border-bottom: 2px dotted #a17a1e; cursor: pointer; color: #7a5a14; font-weight: bold; }
+  footer { margin-top: 26px; font-size: .75rem; color: #8a7148; text-align: center; line-height: 1.6; border-top: 1px solid #d9c48e; padding-top: 12px; }
+  footer a { color: #7a5a14; }
+
+  #modal { position: fixed; inset: 0; background: rgba(36,26,9,.5); display: none; align-items: center; justify-content: center; padding: 20px; }
+  #modal.on { display: flex; }
+  #modal .box { background: #fffaf0; border: 2px solid #c8a24a; border-radius: 12px; max-width: 420px; padding: 18px 20px; }
+  #modal .box h3 { font-size: 1rem; margin-bottom: 6px; }
+  #modal .box p { font-size: .88rem; color: #6b5330; line-height: 1.5; }
+  #modal .box button { margin-top: 12px; background: #c8a24a; color: #fffaf0; border: none; border-radius: 999px; padding: 6px 18px; font-family: Georgia; font-size: .85rem; cursor: pointer; }
+  @media (max-width: 520px) { h1 { font-size: 1.4rem; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>🎣 Concours de pêche de Strangleronce</h1>
+    <p class="sub">WoW Forever — chaque dimanche, de 14 h à 16 h</p>
+    <div class="rule"></div>
+  </header>
+
+  <h2>⚡ L'essentiel en 4 chiffres</h2>
+  <div class="cards">
+    <div class="card"><div class="big gold">40</div><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_fish_19.jpg" alt="courbine mouchetée" style="width:40px;height:40px;margin:6px 0 4px;border-radius:8px;border:1px solid #d9c48e;box-shadow:0 1px 3px rgba(36,26,9,.25);"/><div class="lbl">Courbines à pêcher puis rapporter</div></div>
+    <div class="card"><div class="big">2 h</div><div class="lbl">dimanche 14 h → 16 h (heure serveur EU)</div></div>
+    <div class="card"><div class="big gold">50+</div><div class="lbl">gagnants par ensemble de règles (correctif du 13 nov., chiffre non officiel)</div></div>
+    <div class="card"><div class="big">17 h</div><div class="lbl">dernière limite pour rendre vos prises à Baie-du-Butin</div></div>
+  </div>
+
+  <h2>🎯 Le seul truc à comprendre</h2>
+  <div class="cards">
+    <div class="card" style="border-color:#8a1616;">
+      <div class="big" style="font-size:1.2rem;">⚠️ Bancs uniquement</div>
+      <div class="lbl">Les <span class="term" data-def="school">Courbines mouchetées</span> ne mordent QUE dans les <b>bancs de courbines</b> le long de la côte. Pêcher en eau libre = zéro poisson de concours.</div>
+    </div>
+    <div class="card">
+      <div class="big" style="font-size:1.2rem;">Course, pas quota</div>
+      <div class="lbl">Ce n'est pas « 40 poissons et c'est gagné » : il faut être parmi les <b>premiers</b> à rendre les 40 à <span class="term" data-def="riggle">Riggle Bassbait</span>. Vitesse avant tout.</div>
+    </div>
+    <div class="card">
+      <div class="big" style="font-size:1.2rem;">Pas de quête à prendre</div>
+      <div class="lbl">À 14 h pile, Riggle crie le début du concours : pêchez directement, puis <b>rendez les 40 poissons</b> à Baie-du-Butin.</div>
+    </div>
+  </div>
+
+  <h2>📍 Les 5 étapes</h2>
+  <div class="steps">
+    <div class="step"><div class="num"></div><div><h3>Préparez-vous avant 14 h</h3><p>Pêche 225+ conseillée, meilleure <span class="term" data-def="pole">canne</span>, <span class="term" data-def="lure">appâts</span> +, et sacs vidés. Sur Forever, le <span class="term" data-def="rack">Chevalet de pêche</span> du camp donne des appâts à tous.</p></div></div>
+    <div class="step"><div class="num"></div><div><h3>Postez-vous loin de Baie-du-Butin</h3><p>La foule s'entasse près de la ville. Choisissez un tronçon de côte calme à l'avance, dans la Vallée de Strangleronce.</p></div></div>
+    <div class="step"><div class="num"></div><div><h3>À 14 h, pêchez les bancs</h3><p>Uniquement les bancs de courbines. Dès qu'un banc est épuisé, montez sur le suivant : restez mobile, ne pêchez jamais en eau libre.</p></div></div>
+    <div class="step"><div class="num"></div><div><h3>À 40 poissons, filez chez Riggle</h3><p>Retour immédiat à Baie-du-Butin (27,4 · 76,8). Les poissons ne restent pas frais : chaque minute de trajet compte.</p></div></div>
+    <div class="step"><div class="num"></div><div><h3>Pas gagnant ? Continuez quand même</h3><p>L'apprentie paie chaque lot de 5 Courbines, Jang échange 20 Courbines contre une recette, et les poissons rares mordent encore.</p></div></div>
+  </div>
+
+  <div class="warn">⚠️ <b>Un gagnant est désigné ? Le concours continue… pour les suivants.</b> Sur Forever, ce sont les <b>250 premiers</b> qui gagnent : à 40 Courbines rendues, vous recevez le lot complet tant que des places restent. Attention : d'après le comportement actuel, les bancs <b>cessent d'apparaître</b> une fois les gagnants départagés — pêchez vite, puis revendez Courbines et poissons rares aux PNJ jusqu'à 17 h.</div>
+
+  <h2>🕐 Le concours minute par minute</h2>
+  <div class="card" style="padding:16px;">
+    <div class="timeline">
+      <div class="tl-seg" style="flex:20; background:#8ec44a;">
+        <div class="tl-top">14 h00</div><div class="tl-lbl">Cri de Riggle : les bancs apparaissent</div>
+        <div class="tl-sub">~20 min : les 250 places partent très vite</div>
+      </div>
+      <div class="tl-seg" style="flex:100; background:#c8a24a;">
+        <div class="tl-top">~14 h20</div><div class="tl-lbl">Places souvent épuisées</div>
+        <div class="tl-sub">Les bancs cessent d'apparaître une fois les gagnants départagés</div>
+      </div>
+      <div class="tl-seg" style="flex:60; background:#b0803a;">
+        <div class="tl-top">16 h00</div><div class="tl-lbl">Fin théorique des bancs</div>
+        <div class="tl-sub">Poissons rares encore échangeables</div>
+      </div>
+      <div class="tl-seg" style="flex:35; background:#8a1616;">
+        <div class="tl-top">17 h00</div><div class="tl-lbl">Les PNJ plient bagage</div>
+        <div class="tl-sub">Dernière limite pour toutes les ventes</div>
+      </div>
+    </div>
+    <p style="font-size:.75rem;color:#6b5330;margin-top:8px;">Longueur proportionnelle : les 3 heures de l'événement. Les 2 premiers tournois Forever se sont joués en ~20 minutes.</p>
+  </div>
+
+  <h2>🎣 Compétence de pêche : il vous faut</h2>
+  <div class="card" style="padding:14px 16px;">
+    <div class="hbar"><div class="h-fill" style="width:67%; background:#8ec44a;"><span>150 : participation possible*</span></div></div>
+    <div class="hbar"><div class="h-fill" style="width:100%; background:#c8a24a;"><span>225 : zéro poisson raté</span></div></div>
+    <p style="font-size:.78rem;color:#6b5330;margin-top:8px;">* Avec le plafond Expert (225) débloqué. En dessous de 225 en compétence réelle, utilisez des appâts : chaque raté du temps sur vos 40 Courbines. Les pirates autour de Baie-du-Butin sont niveau 40.</p>
+  </div>
+
+  <h2>📍 Où pêcher : les bons spots</h2>
+  <div class="cards">
+    <div class="card"><div class="big" style="font-size:1.1rem;">Côte sauvage (ouest)</div><div class="lbl">Longue côte ouest de la vallée : de nombreux bancs, idéale pour enchaîner sans viser.</div></div>
+    <div class="card"><div class="big" style="font-size:1.1rem;">Nord de la vallée</div><div class="lbl">Moins fréquenté par les hauts niveaux, mais loin de Baie-du-Butin au moment de rendre.</div></div>
+    <div class="card"><div class="big" style="font-size:1.1rem;">Autour de Baie-du-Butin</div><div class="lbl">Bancs proches du rendu, mais très fréquentés : la foule épuise les bancs plus vite.</div></div>
+    <div class="card" style="border-color:#8a1616;"><div class="big" style="font-size:1.1rem;">⚠️ Pierre de foyer</div><div class="lbl">Réglez votre pierre de foyer sur Baie-du-Butin avant 14 h : retour instantané avec vos 40 poissons.</div></div>
+  </div>
+
+
+  <h2>🗺️ Carte des bancs de courbines</h2>
+  <div class="card" style="padding:12px;">
+    <div class="mapholder" id="stvmap">
+      <svg viewBox="0 0 100 66.8" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#e9dcc0;">
+  <rect width="100" height="66.8" fill="#e9dcc0"/>
+  <!-- eau -->
+  <path d="M0,0 L19,0 C19,14 15,22 18,30 C20,36 17,44 20,50 C21,55 26,53 26,58 C26,63 30,66.8 30,66.8 L100,66.8 L100,52 C92,46 88,50 84,44 C80,40 76,44 72,38 C68,34 62,36 58,32 C54,28 50,30 46,26 C40,22 36,16 30,12 C26,8 24,4 26,0 Z" fill="#7fb3d5"/>
+  <path d="M0,0 L19,0 C19,14 15,22 18,30 C20,36 17,44 20,50 C21,55 26,53 26,58 C26,63 30,66.8 30,66.8 L100,66.8 L100,52 C92,46 88,50 84,44 C80,40 76,44 72,38 C68,34 62,36 58,32 C54,28 50,30 46,26 C40,22 36,16 30,12 C26,8 24,4 26,0 Z" fill="none" stroke="#4a7ba6" stroke-width="0.5"/>
+  <!-- terre -->
+  <path d="M19,0 L100,0 L100,52 C92,46 88,50 84,44 C80,40 76,44 72,38 C68,34 62,36 58,32 C54,28 50,30 46,26 C40,22 36,16 30,12 C26,8 24,4 26,0 L19,0 Z" fill="#c8b88a" opacity="0.9"/>
+  <!-- rivieres approximatives -->
+  <path d="M35,12 C40,20 42,30 40,40" stroke="#7fb3d5" stroke-width="0.7" fill="none" opacity="0.6"/>
+  <path d="M38,42 C44,48 46,56 44,66.8" stroke="#7fb3d5" stroke-width="0.9" fill="none" opacity="0.6"/>
+  <!-- etiquettes -->
+  <text x="55" y="8" font-size="2.4" fill="#6b5330" font-family="Georgia" text-anchor="middle">VALLÉE DE STRANGLERONCE</text>
+  <text x="46" y="12" font-size="2.2" fill="#6b5330" font-family="Georgia">Grom'gol</text>
+  <text x="24" y="66" font-size="2.2" fill="#6b5330" font-family="Georgia">Baie-du-Butin</text>
+  <text x="8" y="34" font-size="2" fill="#2b4f6e" font-family="Georgia">Côte ouest</text>
+  <text x="66" y="52" font-size="2" fill="#2b4f6e" font-family="Georgia">Mers du Sud</text>
+</svg>
+    <div class="dot y" style="left:27.4%;top:76.8%;" data-pin="0" title="Riggle Bassbait, Jang et Pêchebot 5000"></div>
+    <div class="dot b" style="left:15.0%;top:12.8%;" data-pin="1" title="Côte nord-ouest"></div>
+    <div class="dot b" style="left:22.1%;top:19.5%;" data-pin="2" title="Côte nord-ouest"></div>
+    <div class="dot b" style="left:29.4%;top:24.6%;" data-pin="3" title="Côte nord-ouest"></div>
+    <div class="dot b" style="left:27.2%;top:41.9%;" data-pin="4" title="Baie de Grom'gol"></div>
+    <div class="dot b" style="left:33.4%;top:32.9%;" data-pin="5" title="Baie de Grom'gol"></div>
+    <div class="dot b" style="left:22.5%;top:51.3%;" data-pin="6" title="Côte ouest"></div>
+    <div class="dot b" style="left:24.2%;top:61.0%;" data-pin="7" title="Côte ouest"></div>
+    <div class="dot b" style="left:27.3%;top:68.5%;" data-pin="8" title="Côte ouest"></div>
+    <div class="dot b" style="left:26.4%;top:82.4%;" data-pin="9" title="Abords de Baie-du-Butin"></div>
+    <div class="dot b" style="left:28.7%;top:87.2%;" data-pin="10" title="Abords de Baie-du-Butin"></div>
+    <div class="dot b" style="left:32.4%;top:80.6%;" data-pin="11" title="Abords de Baie-du-Butin"></div>
+    <div class="dot b" style="left:34.3%;top:73.4%;" data-pin="12" title="Côte sud-est"></div>
+    <div class="dot b" style="left:37.8%;top:64.2%;" data-pin="13" title="Côte sud-est"></div>
+    <div class="dot b" style="left:41.2%;top:59.4%;" data-pin="14" title="Côte sud-est"></div>
+    </div>
+    <div class="mleg">
+      <span><i class="kdot" style="background:#d8b325;"></i> PNJ du concours (Baie-du-Butin)</span>
+      <span><i class="kdot" style="background:#2f6fb3;"></i> Secteurs à bancs de courbines</span>
+      <span>👆 Cliquez sur les points pour les détails</span>
+    </div>
+    <p style="font-size:.75rem;color:#6b5330;margin-top:8px;">Les bancs longent toute la côte mais n'apparaissent jamais dans Baie-du-Butin, ni dans les lacs et rivières. Un banc s'épuise après quelques prises puis réapparaît ailleurs. Carte d'après le guide Mamytwink.</p>
+  </div>
+
+  <h2>🏆 Récompenses du gagnant</h2>
+  <div class="rewards">
+    <div class="rwd"><div class="ic"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_fishingpole_05.jpg" alt="inv_fishingpole_05" style="width:44px;height:44px;border-radius:10px;box-shadow:0 1px 3px rgba(36,26,9,.25);border:1px solid #d9c48e;background:#fff;"/></div><div class="nm"><span class="wht" data-item="pole">Canne à pêche en arcanite</span></div><div class="tag">gagnant</div></div>
+    <div class="rwd"><div class="ic">👑</div><div class="nm">Titre « Maître pêcheur »</div><div class="tag">1 semaine</div></div>
+    <div class="rwd"><div class="ic"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_coin_02.jpg" alt="inv_misc_coin_02" style="width:44px;height:44px;border-radius:10px;box-shadow:0 1px 3px rgba(36,26,9,.25);border:1px solid #d9c48e;background:#fff;"/></div><div class="nm"><span class="wht" data-item="coin">Pièce d'extraordinaire extravagance</span></div><div class="tag">gagnant</div></div>
+  </div>
+  <p style="font-size:.78rem; color:#6b5330; margin-top:8px;">Chaque gagnant reçoit les trois : canne + titre (jusqu'au concours suivant) + pièce. L'hameçon n'est plus un choix, il s'achète chez Jang.</p>
+
+  <h2>🪙 La boutique de Jang (1 pièce = 1 objet)</h2>
+  <div class="rewards">
+    <div class="rwd" style="border-color:#c8a24a;"><div class="ic"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_weapon_shortblade_20.jpg" alt="inv_weapon_shortblade_20" style="width:44px;height:44px;border-radius:10px;box-shadow:0 1px 3px rgba(36,26,9,.25);border:1px solid #d9c48e;background:#fff;"/></div><div class="nm"><span class="wht" data-item="hook">Hameçon du maître pêcheur</span></div><div class="tag">1 pièce</div></div>
+    <div class="rwd"><div class="ic"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_boots_05.jpg" alt="inv_boots_05" style="width:44px;height:44px;border-radius:10px;box-shadow:0 1px 3px rgba(36,26,9,.25);border:1px solid #d9c48e;background:#fff;"/></div><div class="nm"><span class="wht" data-item="surf">Chaussures de surf</span></div><div class="tag">1 pièce</div></div>
+    <div class="rwd"><div class="ic"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_helmet_66.jpg" alt="inv_helmet_66" style="width:44px;height:44px;border-radius:10px;box-shadow:0 1px 3px rgba(36,26,9,.25);border:1px solid #d9c48e;background:#fff;"/></div><div class="nm"><span class="wht" data-item="hat2">Chapeau de pêche de maître pêcheur</span></div><div class="tag">1 pièce</div></div>
+    <div class="rwd"><div class="ic">🪣</div><div class="nm"><span class="wht" data-item="bucket">Seau de poissons vide</span></div><div class="tag">apparence</div></div>
+    <div class="rwd"><div class="ic"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_fish_23.jpg" alt="inv_misc_fish_23" style="width:44px;height:44px;border-radius:10px;box-shadow:0 1px 3px rgba(36,26,9,.25);border:1px solid #d9c48e;background:#fff;"/></div><div class="nm"><span class="wht" data-item="bait">Petit appât amer</span></div><div class="tag">mascotte</div></div>
+  </div>
+  <h2>✨ Les 3 poissons rares (au Pêchebot 5000)</h2>
+  <div class="bar"><div class="track"><div class="fill" style="width:33%"></div></div><div class="vl">Ils mordent dans les mêmes bancs, pendant ou après le concours</div></div>
+  <div class="rewards" style="margin-top:10px;">
+    <div class="rwd"><div class="ic"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_fish_07.jpg" alt="inv_misc_fish_07" style="width:44px;height:44px;border-radius:10px;box-shadow:0 1px 3px rgba(36,26,9,.25);border:1px solid #d9c48e;background:#fff;"/></div><div class="nm"><span class="wht" data-item="keefers">Scalaire de Keefer</span></div></div>
+    <div class="rwd"><div class="ic"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_fish_10.jpg" alt="inv_misc_fish_10" style="width:44px;height:44px;border-radius:10px;box-shadow:0 1px 3px rgba(36,26,9,.25);border:1px solid #d9c48e;background:#fff;"/></div><div class="nm"><span class="wht" data-item="dezian">Talang dezien</span></div></div>
+    <div class="rwd"><div class="ic"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_fish_38.jpg" alt="inv_misc_fish_38" style="width:44px;height:44px;border-radius:10px;box-shadow:0 1px 3px rgba(36,26,9,.25);border:1px solid #d9c48e;background:#fff;"/></div><div class="nm"><span class="wht" data-item="brownell">Tassergal à dos rayé</span></div></div>
+  </div>
+  <p style="font-size:.78rem; color:#6b5330; margin-top:8px;">Pêchebot 5000 échange chacun contre un équipement +5 Pêche : Chapeau du pêcheur chanceux, Bottes de pêche extrême de Nat Pagle, Ligne de pêche en éternium. Chaque rendu rapporte en plus 3 Courbines pour le concours.</p>
+
+  <h2>💡 4 astuces de vitesse</h2>
+  <ul class="tips">
+    <li>Arrivez en avance : spot choisi + première ligne de bancs repérée avant 14 h.</li>
+    <li>Monture aquatique ou trajet court vers Riggle : le retour avec 40 poissons décide de la place.</li>
+    <li>Appâts et bonus +Pêche : sur Forever, un poisson raté = du temps perdu sur les 40.</li>
+    <li>Après le concours, l'apprentie achète vos lots de 5 Courbines : rentable même sans victoire.</li>
+  </ul>
+
+  <footer>
+    Objets sur Wowhead : <a href="https://www.wowhead.com/item=19807/speckled-tastyfish">Courbine mouchetée</a> · <a href="https://www.wowhead.com/classic/item=19970/arcanite-fishing-pole">Canne en arcanite</a> · <a href="https://www.wowhead.com/classic/guide/wow-classic-stranglethorn-vale-fishing-extravaganza">guide pêche Wowhead</a>.<br/>Sources : guide concours Mamytwink (Zecharia, nov. 2026) · JudgeHype, guide Pêche WoW Forever · Method.gg, Stranglethorn Fishing Extravaganza · MMONerds.<br/>
+    Règles vérifiées le 29/11/2026 — les hotfixes Forever (13 et 16 nov.) font évoluer le nombre de gagnants.
+  </footer>
+</main>
+
+<div id="modal" role="dialog"><div class="box">
+  <div class="mhead"><img id="mIcon" src="" alt="" style="display:none"/><div><h3 id="mTitle"></h3><div class="mtype" id="mType"></div></div></div>
+  <p id="mBody"></p>
+  <a class="mlink" id="mLink" href="" target="_blank" style="display:none">&rarr; Voir sur Wowhead</a>
+  <button onclick="document.getElementById('modal').classList.remove('on')">Fermer</button>
+</div></div>
+
+<script>
+  const defs = {
+    school: ["Banc de courbines", "Zone d'eau scintillante visible à la surface, le long de la côte de Strangleronce. Seuls ces bancs (présents de 14 h à 16 h) donnent les Courbines mouchetées du concours."],
+    riggle: ["Riggle Bassbait", "PNJ de Baie-du-Butin (27,4 · 76,8) qui lance le concours à 14 h et récompense les premiers joueurs à lui rapporter 40 Courbines. Il reste jusqu'à 17 h."],
+    pole: ["Canne à pêche", "Prenez votre meilleure canne. La Canne à pêche en arcanite (récompense du concours) est la meilleure du jeu : gagnez une fois, pêchez plus vite pour toujours."],
+    lure: ["Appâts", "Objets jetables +Pêche (ex. appâts brillants) qui réduisent les ratés. Appliquez-en un avant 14 h et relancez dès qu'il expire."],
+    rack: ["Chevalet de pêche", "Objet de camp de WoW Forever : depuis le hotfix du 16 nov., il distribue des appâts gratuits et ses Poissons ballonnés tombent plus souvent."]
+  };
+
+  const ITEMS = {
+    pole: {n:"Canne à pêche en arcanite", q:"Canne à pêche · Unique · Liée quand ramassée", i:"POLE", d:"+35 en Pêche. Requiert Pêche (300). Chaque gagnant du concours la reçoit de Riggle Bassbait.", u:"https://www.wowhead.com/classic/item=19970/arcanite-fishing-pole"},
+    coin: {n:"Pièce d'extraordinaire extravagance", q:"Monnaie · Liée quand ramassée", i:"COIN", d:"Donnée à chaque gagnant. S'échange chez Jang contre un objet de sa boutique (hameçon, chaussures de surf, chapeau, seau ou mascotte).", u:"https://www.wowhead.com/search?q=Extraordinaire+extravagance"},
+    hook: {n:"Hameçon du maître pêcheur", q:"Bijou · Lié quand ramassé", i:"HOOK", d:"Vous transforme en poisson frénétique : respiration aquatique et +25% de vitesse de nage. Utilisable uniquement en nageant. Boutique de Jang : 1 pièce.", u:"https://www.wowhead.com/item=19979/hook-of-the-master-angler"},
+    surf: {n:"Chaussures de surf", q:"Pieds · Lié quand ramassé", i:"BOOTS", d:"+10 Endurance. Marche sur l'eau pendant 5 min, une fois par heure (l'effet s'arrête si vous attaquez ou subissez des dégâts). Boutique de Jang : 1 pièce.", u:"https://www.wowhead.com/search?q=Chaussures+de+surf"},
+    hat2: {n:"Chapeau de pêche de maître pêcheur", q:"Tête · Apparence", i:"HAT", d:"Uniquement cosmétique : aucune caractéristique. Boutique de Jang : 1 pièce.", u:"https://www.wowhead.com/search?q=Chapeau+de+pêche+de+maître+pêcheur"},
+    bucket: {n:"Seau de poissons vide", q:"Main gauche · Apparence", i:"", d:"Se tient en main gauche, uniquement cosmétique. Boutique de Jang : 1 pièce.", u:"https://www.wowhead.com/search?q=Seau+de+poissons+vide"},
+    bait: {n:"Petit appât amer", q:"Mascotte · Liée au compte · Niveau 15", i:"PET", d:"Petite mascotte de poisson amer. Boutique de Jang : 1 pièce. Les autres objets de la boutique sont liés au personnage.", u:"https://www.wowhead.com/search?q=Petit+appât+amer"},
+    keefers: {n:"Scalaire de Keefer", q:"Poisson rare · Concours uniquement", i:"FISH7", d:"Se pêche uniquement dans les bancs de courbines pendant le concours. Rendu au Pêchebot 5000 contre le Chapeau du pêcheur chanceux (+5 Pêche) et 3 Courbines.", u:"https://www.wowhead.com/item=19805/keefers-angelfish"},
+    dezian: {n:"Talang dezien", q:"Poisson rare · Concours uniquement", i:"FISH10", d:"Se pêche uniquement dans les bancs de courbines pendant le concours. Rendu au Pêchebot 5000 contre la Ligne de pêche en éternium (+5 Pêche) et 3 Courbines.", u:"https://www.wowhead.com/item=19806/dezian-queenfish"},
+    brownell: {n:"Tassergal à dos rayé", q:"Poisson rare · Concours uniquement", i:"FISH38", d:"Se pêche uniquement dans les bancs de courbines pendant le concours. Rendu au Pêchebot 5000 contre les Bottes de pêche extrême de Nat Pagle (+5 Pêche) et 3 Courbines.", u:"https://www.wowhead.com/item=19803/brownells-blue-striped-racer"}
+  };
+  const ICONS = { POLE:"https://wow.zamimg.com/images/wow/icons/large/inv_fishingpole_05.jpg", COIN:"https://wow.zamimg.com/images/wow/icons/large/inv_misc_coin_02.jpg", HOOK:"https://wow.zamimg.com/images/wow/icons/large/inv_weapon_shortblade_20.jpg", BOOTS:"https://wow.zamimg.com/images/wow/icons/large/inv_boots_05.jpg", HAT:"https://wow.zamimg.com/images/wow/icons/large/inv_helmet_66.jpg", PET:"https://wow.zamimg.com/images/wow/icons/large/inv_misc_fish_23.jpg", FISH7:"https://wow.zamimg.com/images/wow/icons/large/inv_misc_fish_07.jpg", FISH10:"https://wow.zamimg.com/images/wow/icons/large/inv_misc_fish_10.jpg", FISH38:"https://wow.zamimg.com/images/wow/icons/large/inv_misc_fish_38.jpg" };
+
+  const PINS = [{"t": "Riggle Bassbait, Jang et Pêchebot 5000", "d": "PNJ du concours à Baie-du-Butin (27,4 ; 76,8). Rendu des 40 Courbines, boutique de Jang, échange des poissons rares."}, {"t": "Côte nord-ouest", "d": "Repère de banc de courbines (15,0 ; 12,8). Au nord du campement Grom'gol."}, {"t": "Côte nord-ouest", "d": "Repère de banc de courbines (22,1 ; 19,5)."}, {"t": "Côte nord-ouest", "d": "Repère de banc de courbines (29,4 ; 24,6)."}, {"t": "Baie de Grom'gol", "d": "Repère de banc de courbines (27,2 ; 41,9). Autour du Récif infâme."}, {"t": "Baie de Grom'gol", "d": "Repère de banc de courbines (33,4 ; 32,9)."}, {"t": "Côte ouest", "d": "Repère de banc de courbines (22,5 ; 51,3). De l'arène des Gurubashi vers le sud."}, {"t": "Côte ouest", "d": "Repère de banc de courbines (24,2 ; 61,0)."}, {"t": "Côte ouest", "d": "Repère de banc de courbines (27,3 ; 68,5). Île au nord de Baie-du-Butin."}, {"t": "Abords de Baie-du-Butin", "d": "Repère de banc de courbines (26,4 ; 82,4). Pratique pour le rendu, mais très fréquenté."}, {"t": "Abords de Baie-du-Butin", "d": "Repère de banc de courbines (28,7 ; 87,2)."}, {"t": "Abords de Baie-du-Butin", "d": "Repère de banc de courbines (32,4 ; 80,6)."}, {"t": "Côte sud-est", "d": "Repère de banc de courbines (34,3 ; 73,4). Face aux Mers du Sud."}, {"t": "Côte sud-est", "d": "Repère de banc de courbines (37,8 ; 64,2)."}, {"t": "Côte sud-est", "d": "Repère de banc de courbines (41,2 ; 59,4)."}];
+
+  function showInfo(title, body, type, icon, link) {
+    document.getElementById("mTitle").textContent = title;
+    document.getElementById("mType").textContent = type || "";
+    document.getElementById("mBody").textContent = body;
+    const mi = document.getElementById("mIcon"), ml = document.getElementById("mLink");
+    if (icon) { mi.src = icon; mi.style.display = "block"; } else { mi.style.display = "none"; }
+    if (link) { ml.href = link; ml.style.display = "inline-block"; } else { ml.style.display = "none"; }
+    document.getElementById("modal").classList.add("on");
+  }
+  document.querySelectorAll(".wht").forEach(el => el.addEventListener("click", () => {
+    const it = ITEMS[el.dataset.item]; if (!it) return;
+    showInfo(it.n, it.d, it.q, ICONS[it.i] || null, it.u);
+  }));
+  document.querySelectorAll(".dot").forEach(el => el.addEventListener("click", () => {
+    const pin = PINS[+el.dataset.pin];
+    showInfo(pin.t, pin.d, pin.t.includes("PNJ") ? "Baie-du-Butin" : "Vallée de Strangleronce", null, null);
+  }));
+  document.querySelectorAll(".term").forEach(el => el.addEventListener("click", () => {
+    const [t, b] = defs[el.dataset.def];
+    showInfo(t, b, "", null, null);
+  }));
+  document.getElementById("modal").addEventListener("click", e => e.target.id === "modal" && e.target.classList.remove("on"));
+</script>
+</body>
+</html>
