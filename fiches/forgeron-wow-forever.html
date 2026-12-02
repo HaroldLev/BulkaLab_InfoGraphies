@@ -24,11 +24,14 @@
   .infographie{width:1400px}
   svg{display:block;width:100%;height:auto}
   text{font-family:"Segoe UI",Arial,sans-serif}
+  a{cursor:pointer}
+  a:hover text{fill:#ffd28a}
+  a:hover .lien-titre{text-decoration:underline}
 </style>
 </head>
 <body>
 <div class="infographie">
-<svg viewBox="0 0 1400 1560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Infographie du métier de forgeron dans WoW Forever">
+<svg viewBox="0 0 1400 1600" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Infographie du métier de forgeron dans WoW Forever">
   <defs>
     <linearGradient id="fondDeg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1d150d"/>
@@ -42,39 +45,38 @@
       <stop offset="0" stop-color="#ffe08a"/>
       <stop offset="1" stop-color="#e0a92e"/>
     </linearGradient>
-    <radialGradient id="enclume" cx="0.5" cy="0.35" r="0.9">
-      <stop offset="0" stop-color="#4a4038"/>
-      <stop offset="1" stop-color="#2a241e"/>
-    </radialGradient>
   </defs>
 
   <!-- ================= FOND ================= -->
-  <rect width="1400" height="1560" rx="28" fill="url(#fondDeg)"/>
-  <!-- braises décoratives -->
+  <rect width="1400" height="1600" rx="28" fill="url(#fondDeg)"/>
   <g opacity="0.16" fill="#ff7a1a">
     <circle cx="90" cy="90" r="5"/><circle cx="150" cy="60" r="3"/><circle cx="1290" cy="80" r="4"/>
-    <circle cx="1330" cy="140" r="3"/><circle cx="60" cy="1480" r="4"/><circle cx="1350" cy="1470" r="5"/>
-    <circle cx="700" cy="40" r="3"/><circle cx="640" cy="1520" r="3"/>
+    <circle cx="1330" cy="140" r="3"/><circle cx="60" cy="1520" r="4"/><circle cx="1350" cy="1510" r="5"/>
+    <circle cx="700" cy="40" r="3"/><circle cx="640" cy="1560" r="3"/>
   </g>
 
   <!-- ================= EN-TÊTE ================= -->
+  <a xlink:href="https://www.wowhead.com/forever/skill=164" href="https://www.wowhead.com/forever/skill=164" target="_blank" rel="noopener">
+    <image xlink:href="https://static.wowhead.com/images/wow/icons/large/inv_hammer_20.jpg" href="https://static.wowhead.com/images/wow/icons/large/inv_hammer_20.jpg" x="70" y="118" width="56" height="56"/>
+  </a>
   <text x="70" y="105" font-size="20" font-weight="700" letter-spacing="6" fill="var(--braise)">BULKALAB · INFOGRAPHIE · WOW FOREVER</text>
-  <text x="70" y="165" font-size="58" font-weight="800" fill="var(--texte)">LE MÉTIER DE FORGERON</text>
-  <text x="70" y="215" font-size="26" fill="var(--doux)">Forge · spécialisations · armes légendaires — tout ce qu'un artisan doit savoir</text>
+  <text x="140" y="165" font-size="58" font-weight="800" fill="var(--texte)">LE MÉTIER DE FORGERON</text>
+  <text x="140" y="215" font-size="26" fill="var(--doux)">Forge · spécialisations · armes légendaires — tout ce qu'un artisan doit savoir</text>
 
   <!-- Accroche chiffrée -->
   <rect x="880" y="70" width="450" height="165" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
   <text x="910" y="130" font-size="64" font-weight="800" fill="url(#orDeg)">≈ 440</text>
   <text x="910" y="168" font-size="22" font-weight="700" fill="var(--texte)">recettes de forge au catalogue</text>
   <text x="910" y="198" font-size="17" fill="var(--doux)">dont ~197 inédites dans WoW Forever</text>
-  <text x="910" y="222" font-size="15" fill="var(--doux)">Compétence max : 300 · 14 étapes de leveling</text>
+  <a xlink:href="https://www.wowhead.com/forever/items/recipes/blacksmithing" href="https://www.wowhead.com/forever/items/recipes/blacksmithing" target="_blank" rel="noopener">
+    <text x="910" y="226" font-size="15" fill="var(--braise)" class="lien-titre">🔗 Voir les recettes sur Wowhead ↗</text>
+  </a>
 
   <!-- ================= BLOC 1 : MONTER 1 → 300 ================= -->
-  <rect x="70" y="270" width="640" height="430" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
+  <rect x="70" y="270" width="640" height="440" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
   <text x="100" y="320" font-size="13" font-weight="700" letter-spacing="3" fill="var(--braise)">01 · PROGRESSION</text>
   <text x="100" y="355" font-size="30" font-weight="800" fill="var(--texte)">Monter Forge de 1 à 300</text>
 
-  <!-- jauge de progression -->
   <g>
     <rect x="100" y="385" width="580" height="26" rx="13" fill="#0f0b07" stroke="var(--ligne)"/>
     <rect x="100" y="385" width="580" height="26" rx="13" fill="url(#braiseDeg)"/>
@@ -84,30 +86,44 @@
   <text x="100" y="440" font-size="17" fill="var(--doux)">Environ <tspan fill="var(--or)" font-weight="800">364 à 534 fabrications</tspan> selon la route choisie,</text>
   <text x="100" y="465" font-size="17" fill="var(--doux)">réparties en <tspan fill="var(--texte)" font-weight="700">14 étapes</tspan> (pierres à aiguiser → cuivre → bronze → fer → mithril → thorium).</text>
 
-  <text x="100" y="510" font-size="15" font-weight="700" letter-spacing="2" fill="var(--braise)">MATIÈRES PREMIÈRES ESTIMÉES (1 → 300)</text>
-  <!-- barres horizontales -->
+  <text x="100" y="512" font-size="15" font-weight="700" letter-spacing="2" fill="var(--braise)">MATIÈRES PREMIÈRES ESTIMÉES (1 → 300)</text>
+  <!-- barres horizontales avec icônes cliquables -->
   <g font-size="15">
-    <text x="100" y="545" fill="var(--doux)" width="150">Thorium</text>
+    <a xlink:href="https://www.wowhead.com/forever/item=12359" href="https://www.wowhead.com/forever/item=12359" target="_blank" rel="noopener">
+      <image xlink:href="https://static.wowhead.com/images/wow/icons/large/inv_ingot_07.jpg" href="https://static.wowhead.com/images/wow/icons/large/inv_ingot_07.jpg" x="100" y="528" width="24" height="24"/>
+      <text x="132" y="547" fill="var(--doux)">Thorium</text>
+    </a>
     <rect x="230" y="530" width="360" height="18" rx="6" fill="url(#braiseDeg)"/>
     <text x="600" y="545" fill="var(--texte)" font-weight="800">~1 830</text>
-    <text x="100" y="580" fill="var(--doux)">Mithril</text>
+
+    <a xlink:href="https://www.wowhead.com/forever/item=3860" href="https://www.wowhead.com/forever/item=3860" target="_blank" rel="noopener">
+      <image xlink:href="https://static.wowhead.com/images/wow/icons/large/inv_ingot_06.jpg" href="https://static.wowhead.com/images/wow/icons/large/inv_ingot_06.jpg" x="100" y="563" width="24" height="24"/>
+      <text x="132" y="582" fill="var(--doux)">Mithril</text>
+    </a>
     <rect x="230" y="565" width="120" height="18" rx="6" fill="var(--or)"/>
     <text x="360" y="580" fill="var(--texte)" font-weight="800">~490</text>
-    <text x="100" y="615" fill="var(--doux)">Bronze</text>
+
+    <a xlink:href="https://www.wowhead.com/forever/item=2841" href="https://www.wowhead.com/forever/item=2841" target="_blank" rel="noopener">
+      <image xlink:href="https://static.wowhead.com/images/wow/icons/large/inv_ingot_bronze.jpg" href="https://static.wowhead.com/images/wow/icons/large/inv_ingot_bronze.jpg" x="100" y="598" width="24" height="24"/>
+      <text x="132" y="617" fill="var(--doux)">Bronze</text>
+    </a>
     <rect x="230" y="600" width="134" height="18" rx="6" fill="#c9762e"/>
     <text x="374" y="615" fill="var(--texte)" font-weight="800">~545</text>
-    <text x="100" y="650" fill="var(--doux)">Acier</text>
+
+    <a xlink:href="https://www.wowhead.com/forever/item=3575" href="https://www.wowhead.com/forever/item=3575" target="_blank" rel="noopener">
+      <image xlink:href="https://static.wowhead.com/images/wow/icons/large/inv_ingot_iron.jpg" href="https://static.wowhead.com/images/wow/icons/large/inv_ingot_iron.jpg" x="100" y="633" width="24" height="24"/>
+      <text x="132" y="652" fill="var(--doux)">Acier</text>
+    </a>
     <rect x="230" y="635" width="46" height="18" rx="6" fill="#9aa3ad"/>
     <text x="286" y="650" fill="var(--texte)" font-weight="800">~185</text>
   </g>
-  <text x="100" y="688" font-size="14" fill="var(--doux)">La dernière tranche (238 → 300) concentre à elle seule ~832 barres de thorium.</text>
+  <text x="100" y="692" font-size="14" fill="var(--doux)">La dernière tranche (238 → 300) concentre à elle seule ~832 barres de thorium.</text>
 
   <!-- ================= BLOC 2 : SPÉCIALISATIONS ================= -->
-  <rect x="730" y="270" width="600" height="430" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
+  <rect x="730" y="270" width="600" height="440" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
   <text x="760" y="320" font-size="13" font-weight="700" letter-spacing="3" fill="var(--braise)">02 · SPÉCIALISATIONS</text>
   <text x="760" y="355" font-size="30" font-weight="800" fill="var(--texte)">4 voies, 2 choix décisifs</text>
 
-  <!-- arbre de décision -->
   <g stroke="var(--ligne)" stroke-width="3" fill="none">
     <path d="M 1030 390 L 1030 420 M 1030 420 L 880 450 M 1030 420 L 1180 450"/>
     <path d="M 1180 450 L 1180 480 M 1180 480 L 1095 510 M 1180 480 L 1180 510 M 1180 480 L 1265 510"/>
@@ -116,13 +132,17 @@
   <text x="1030" y="388" font-size="14" fill="var(--doux)" text-anchor="middle">Niveau 40 · Forge 200</text>
   <text x="1030" y="410" font-size="17" font-weight="800" fill="var(--or)" text-anchor="middle">ARMURIER ou FORGERON D'ARMES</text>
 
-  <rect x="760" y="445" width="240" height="80" rx="12" fill="#241b11" stroke="var(--ligne)"/>
-  <text x="880" y="478" font-size="18" font-weight="800" fill="var(--texte)" text-anchor="middle">ARMURIER</text>
-  <text x="880" y="502" font-size="14" fill="var(--doux)" text-anchor="middle">armures en plaques &amp; mailles</text>
+  <a xlink:href="https://www.wowhead.com/forever/guide/professions/blacksmithing/armorsmith" href="https://www.wowhead.com/forever/guide/professions/blacksmithing/armorsmith" target="_blank" rel="noopener">
+    <rect x="760" y="445" width="240" height="80" rx="12" fill="#241b11" stroke="var(--ligne)"/>
+    <text x="880" y="478" font-size="18" font-weight="800" fill="var(--texte)" text-anchor="middle">ARMURIER</text>
+    <text x="880" y="502" font-size="14" fill="var(--braise)" text-anchor="middle">armures plaques &amp; mailles · guide Wowhead ↗</text>
+  </a>
 
-  <rect x="1010" y="445" width="240" height="80" rx="12" fill="#241b11" stroke="var(--ligne)"/>
-  <text x="1130" y="470" font-size="18" font-weight="800" fill="var(--texte)" text-anchor="middle">FORGERON D'ARMES</text>
-  <text x="1130" y="492" font-size="14" fill="var(--doux)" text-anchor="middle">Niveau 50 · Forge 250</text>
+  <a xlink:href="https://www.wowhead.com/forever/guide/professions/blacksmithing/weaponsmith" href="https://www.wowhead.com/forever/guide/professions/blacksmithing/weaponsmith" target="_blank" rel="noopener">
+    <rect x="1010" y="445" width="240" height="80" rx="12" fill="#241b11" stroke="var(--ligne)"/>
+    <text x="1130" y="470" font-size="18" font-weight="800" fill="var(--texte)" text-anchor="middle">FORGERON D'ARMES</text>
+    <text x="1130" y="492" font-size="14" fill="var(--doux)" text-anchor="middle">Niveau 50 · Forge 250 · guide Wowhead ↗</text>
+  </a>
 
   <rect x="770" y="540" width="150" height="60" rx="10" fill="#241b11" stroke="var(--braise)" stroke-width="1.5"/>
   <text x="845" y="566" font-size="16" font-weight="700" fill="var(--texte)" text-anchor="middle">ÉPÉES</text>
@@ -133,75 +153,93 @@
   <rect x="1100" y="540" width="150" height="60" rx="10" fill="#241b11" stroke="var(--braise)" stroke-width="1.5"/>
   <text x="1175" y="566" font-size="16" font-weight="700" fill="var(--texte)" text-anchor="middle">MARTEAUX</text>
   <text x="1175" y="588" font-size="12" fill="var(--doux)" text-anchor="middle">Hammersmith</text>
-  <text x="760" y="640" font-size="15" fill="var(--doux)">Chaque voie débloque ses propres quêtes et recettes exclusives.</text>
-  <text x="760" y="665" font-size="15" fill="var(--doux)">PNJ de référence : Krathok Fontepoing (Orgrimmar) / Myolor Fractefurie (Forgefer).</text>
-  <text x="760" y="690" font-size="15" fill="var(--doux)">Sans spécialisation, certaines recettes restent inaccessibles.</text>
+  <text x="760" y="648" font-size="15" fill="var(--doux)">Chaque voie débloque ses propres quêtes et recettes exclusives.</text>
+  <text x="760" y="673" font-size="15" fill="var(--doux)">PNJ de référence : Krathok Fontepoing (Orgrimmar) / Myolor Fractefurie (Forgefer).</text>
+  <text x="760" y="698" font-size="15" fill="var(--doux)">Sans spécialisation, certaines recettes restent inaccessibles.</text>
 
   <!-- ================= BLOC 3 : LÉGENDAIRES ================= -->
-  <rect x="70" y="720" width="640" height="400" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
-  <text x="100" y="770" font-size="13" font-weight="700" letter-spacing="3" fill="var(--braise)">03 · LES LÉGENDAIRES</text>
-  <text x="100" y="805" font-size="30" font-weight="800" fill="var(--texte)">Les armes qui font rêver</text>
+  <rect x="70" y="730" width="640" height="410" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
+  <text x="100" y="780" font-size="13" font-weight="700" letter-spacing="3" fill="var(--braise)">03 · LES LÉGENDAIRES</text>
+  <text x="100" y="815" font-size="30" font-weight="800" fill="var(--texte)">Les armes qui font rêver</text>
 
   <!-- Thunderfury -->
-  <rect x="100" y="830" width="580" height="120" rx="14" fill="#241b11" stroke="url(#orDeg)" stroke-width="2"/>
-  <text x="125" y="868" font-size="22" font-weight="800" fill="url(#orDeg)">⚡ Thunderfury, lame bénie du Cherchevent</text>
-  <text x="125" y="898" font-size="16" fill="var(--texte)">100 barres d'arcanite (10 barres d'élémentium enchanté × 10)</text>
-  <text x="125" y="924" font-size="14" fill="var(--doux)">L'arcanite se transmute via les alchimistes (recharge 48 h) — coopérez !</text>
+  <a xlink:href="https://www.wowhead.com/forever/item=19019" href="https://www.wowhead.com/forever/item=19019" target="_blank" rel="noopener">
+    <rect x="100" y="840" width="580" height="120" rx="14" fill="#241b11" stroke="url(#orDeg)" stroke-width="2"/>
+    <image xlink:href="https://static.wowhead.com/images/wow/icons/large/inv_sword_39.jpg" href="https://static.wowhead.com/images/wow/icons/large/inv_sword_39.jpg" x="120" y="865" width="64" height="64"/>
+    <text x="200" y="878" font-size="22" font-weight="800" fill="url(#orDeg)" class="lien-titre">⚡ Thunderfury, lame bénie du Cherchevent ↗</text>
+    <text x="200" y="906" font-size="16" fill="var(--texte)">100 barres d'arcanite (10 barres d'élémentium enchanté × 10)</text>
+    <text x="200" y="930" font-size="14" fill="var(--doux)">L'arcanite se transmute via les alchimistes (recharge 48 h) — coopérez !</text>
+  </a>
 
   <!-- Sulfuras -->
-  <rect x="100" y="965" width="580" height="120" rx="14" fill="#241b11" stroke="url(#orDeg)" stroke-width="2"/>
-  <text x="125" y="1003" font-size="22" font-weight="800" fill="url(#orDeg)">🔨 Sulfuras, Main de Ragnaros</text>
-  <text x="125" y="1033" font-size="16" fill="var(--texte)">Marteau de Sulfuron : 50 barres d'arcanite + 20 barres de sombrefer</text>
-  <text x="125" y="1059" font-size="14" fill="var(--doux)">+ noyaux de lave/feu, sang de la montagne, gemmes — butin de raid (MC).</text>
-  <text x="100" y="1110" font-size="15" fill="var(--doux)">Seul le forgeron fabrique ces objets : un vrai levier économique à l'Hôtel des Ventes.</text>
+  <a xlink:href="https://www.wowhead.com/forever/item=17193" href="https://www.wowhead.com/forever/item=17193" target="_blank" rel="noopener">
+    <rect x="100" y="975" width="580" height="120" rx="14" fill="#241b11" stroke="url(#orDeg)" stroke-width="2"/>
+    <image xlink:href="https://static.wowhead.com/images/wow/icons/large/inv_hammer_unique_sulfuras.jpg" href="https://static.wowhead.com/images/wow/icons/large/inv_hammer_unique_sulfuras.jpg" x="120" y="1000" width="64" height="64"/>
+    <text x="200" y="1013" font-size="22" font-weight="800" fill="url(#orDeg)" class="lien-titre">🔨 Sulfuras, Main de Ragnaros ↗</text>
+    <text x="200" y="1041" font-size="16" fill="var(--texte)">Marteau de Sulfuron : 50 barres d'arcanite + 20 barres de sombrefer</text>
+    <text x="200" y="1065" font-size="14" fill="var(--doux)">+ noyaux de lave/feu, sang de la montagne, gemmes — butin de raid (MC).</text>
+  </a>
+  <a xlink:href="https://www.wowhead.com/forever/item=12360" href="https://www.wowhead.com/forever/item=12360" target="_blank" rel="noopener">
+    <image xlink:href="https://static.wowhead.com/images/wow/icons/large/inv_misc_stonetablet_05.jpg" href="https://static.wowhead.com/images/wow/icons/large/inv_misc_stonetablet_05.jpg" x="100" y="1102" width="26" height="26"/>
+    <text x="134" y="1121" font-size="14" fill="var(--braise)" class="lien-titre">Barre d'arcanite sur Wowhead ↗</text>
+  </a>
+  <text x="100" y="1130" font-size="0"> </text>
 
   <!-- ================= BLOC 4 : LA FORGE AU QUOTIDIEN ================= -->
-  <rect x="730" y="720" width="600" height="400" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
-  <text x="760" y="770" font-size="13" font-weight="700" letter-spacing="3" fill="var(--braise)">04 · AU QUOTIDIEN</text>
-  <text x="760" y="805" font-size="30" font-weight="800" fill="var(--texte)">Plus qu'une usine à équipements</text>
+  <rect x="730" y="730" width="600" height="410" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
+  <text x="760" y="780" font-size="13" font-weight="700" letter-spacing="3" fill="var(--braise)">04 · AU QUOTIDIEN</text>
+  <text x="760" y="815" font-size="30" font-weight="800" fill="var(--texte)">Plus qu'une usine à équipements</text>
 
   <g font-size="16" fill="var(--texte)">
-    <text x="760" y="845">🪨 Pierres à aiguiser / pierres de lest (consommables de DPS)</text>
-    <text x="760" y="880">🛡️ Pointes de bouclier &amp; chaînes d'armes (renforts de tank)</text>
-    <text x="760" y="915">🐎 Éperons en mithril : +vitesse de déplacement</text>
-    <text x="760" y="950">🗝️ Clés d'invocations et objets utilitaires</text>
+    <a xlink:href="https://www.wowhead.com/forever/item=12404" href="https://www.wowhead.com/forever/item=12404" target="_blank" rel="noopener">
+      <image xlink:href="https://static.wowhead.com/images/wow/icons/large/inv_stone_sharpeningstone_05.jpg" href="https://static.wowhead.com/images/wow/icons/large/inv_stone_sharpeningstone_05.jpg" x="760" y="832" width="24" height="24"/>
+      <text x="794" y="851" class="lien-titre">Pierres à aiguiser / pierres de lest (consommables de DPS) ↗</text>
+    </a>
+    <text x="760" y="890">🛡️ Pointes de bouclier &amp; chaînes d'armes (renforts de tank)</text>
+    <a xlink:href="https://www.wowhead.com/forever/item=7969" href="https://www.wowhead.com/forever/item=7969" target="_blank" rel="noopener">
+      <image xlink:href="https://static.wowhead.com/images/wow/icons/large/ability_rogue_sprint.jpg" href="https://static.wowhead.com/images/wow/icons/large/ability_rogue_sprint.jpg" x="760" y="905" width="24" height="24"/>
+      <text x="794" y="924" class="lien-titre">Éperons en mithril : +vitesse de déplacement ↗</text>
+    </a>
+    <text x="760" y="962">🗝️ Clés d'invocations et objets utilitaires</text>
   </g>
 
   <!-- synergie minage -->
-  <rect x="760" y="980" width="540" height="105" rx="14" fill="#2c2115" stroke="var(--braise)" stroke-width="2"/>
-  <text x="785" y="1018" font-size="19" font-weight="800" fill="var(--or)">⛏️ La synergie gagnante : FORGE + MINAGE</text>
-  <text x="785" y="1046" font-size="15" fill="var(--texte)">Fondez vos propres barres : vous économisez l'essentiel du coût des matériaux.</text>
-  <text x="785" y="1070" font-size="15" fill="var(--doux)">Seconde profession conseillée : Ingénierie, Enchant. ou Joaillerie.</text>
+  <rect x="760" y="990" width="540" height="115" rx="14" fill="#2c2115" stroke="var(--braise)" stroke-width="2"/>
+  <text x="785" y="1028" font-size="19" font-weight="800" fill="var(--or)">⛏️ La synergie gagnante : FORGE + MINAGE</text>
+  <text x="785" y="1056" font-size="15" fill="var(--texte)">Fondez vos propres barres : vous économisez l'essentiel du coût des matériaux.</text>
+  <text x="785" y="1080" font-size="15" fill="var(--doux)">Seconde profession conseillée : Ingénierie, Enchant. ou Joaillerie.</text>
 
-  <!-- ================= BLOC 5 : CHIFFRES CLÉS EN BAS ================= -->
+  <!-- ================= BLOC 5 : CHIFFRES CLÉS ================= -->
   <g>
-    <rect x="70" y="1150" width="300" height="150" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
-    <text x="220" y="1215" font-size="44" font-weight="800" fill="url(#braiseDeg)" text-anchor="middle">300</text>
-    <text x="220" y="1252" font-size="16" fill="var(--doux)" text-anchor="middle">compétence maximale</text>
+    <rect x="70" y="1170" width="300" height="150" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
+    <text x="220" y="1235" font-size="44" font-weight="800" fill="url(#braiseDeg)" text-anchor="middle">300</text>
+    <text x="220" y="1272" font-size="16" fill="var(--doux)" text-anchor="middle">compétence maximale</text>
 
-    <rect x="390" y="1150" width="300" height="150" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
-    <text x="540" y="1215" font-size="44" font-weight="800" fill="url(#braiseDeg)" text-anchor="middle">4</text>
-    <text x="540" y="1252" font-size="16" fill="var(--doux)" text-anchor="middle">voies de spécialisation</text>
+    <rect x="390" y="1170" width="300" height="150" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
+    <text x="540" y="1235" font-size="44" font-weight="800" fill="url(#braiseDeg)" text-anchor="middle">4</text>
+    <text x="540" y="1272" font-size="16" fill="var(--doux)" text-anchor="middle">voies de spécialisation</text>
 
-    <rect x="710" y="1150" width="300" height="150" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
-    <text x="860" y="1215" font-size="44" font-weight="800" fill="url(#braiseDeg)" text-anchor="middle">14</text>
-    <text x="860" y="1252" font-size="16" fill="var(--doux)" text-anchor="middle">étapes pour monter 1 → 300</text>
+    <rect x="710" y="1170" width="300" height="150" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
+    <text x="860" y="1235" font-size="44" font-weight="800" fill="url(#braiseDeg)" text-anchor="middle">14</text>
+    <text x="860" y="1272" font-size="16" fill="var(--doux)" text-anchor="middle">étapes pour monter 1 → 300</text>
 
-    <rect x="1030" y="1150" width="300" height="150" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
-    <text x="1180" y="1215" font-size="44" font-weight="800" fill="url(#braiseDeg)" text-anchor="middle">2</text>
-    <text x="1180" y="1252" font-size="16" fill="var(--doux)" text-anchor="middle">armes légendaires craftables</text>
+    <rect x="1030" y="1170" width="300" height="150" rx="18" fill="var(--carte)" stroke="var(--ligne)"/>
+    <text x="1180" y="1235" font-size="44" font-weight="800" fill="url(#braiseDeg)" text-anchor="middle">2</text>
+    <text x="1180" y="1272" font-size="16" fill="var(--doux)" text-anchor="middle">armes légendaires craftables</text>
   </g>
 
   <!-- ================= PIED DE PAGE / SOURCES ================= -->
-  <line x1="70" y1="1340" x2="1330" y2="1340" stroke="var(--ligne)" stroke-width="2"/>
-  <text x="70" y="1378" font-size="14" font-weight="700" letter-spacing="2" fill="var(--braise)">SOURCES (consultées le 02/12/2026)</text>
+  <line x1="70" y1="1360" x2="1330" y2="1360" stroke="var(--ligne)" stroke-width="2"/>
+  <text x="70" y="1398" font-size="14" font-weight="700" letter-spacing="2" fill="var(--braise)">SOURCES (consultées le 02/12/2026)</text>
   <g font-size="13" fill="var(--doux)">
-    <text x="70" y="1405">• Recettes &amp; catalogue : theforeverera.com, foreverchanges.pro, wowhead.com/forever — guides Forge WoW Forever</text>
-    <text x="70" y="1430">• Progression &amp; matériaux : mmonster.co, conquestcapped.com, space4games.com, metabot.gg — routes 1–300 WoW Forever</text>
-    <text x="70" y="1455">• Spécialisations &amp; légendaires : wowforever.judgehype.com, mamytwink.com, forums Blizzard EU — guides Forge WoW Classic/Forever</text>
-    <text x="70" y="1480">• Les chiffres sont des estimations de guides communautaires ; ils varient selon la route et le taux de réussite des crafts.</text>
+    <a xlink:href="https://www.wowhead.com/forever/items/recipes/blacksmithing" href="https://www.wowhead.com/forever/items/recipes/blacksmithing" target="_blank" rel="noopener">
+      <text x="70" y="1425" fill="var(--braise)" class="lien-titre">• Référence principale : Wowhead WoW Forever — recettes de forge, objets et icônes ↗</text>
+    </a>
+    <text x="70" y="1450">• Chiffres &amp; routes : theforeverera.com, foreverchanges.pro, mmonster.co, conquestcapped.com, space4games.com, metabot.gg</text>
+    <text x="70" y="1475">• Spécialisations &amp; légendaires : wowforever.judgehype.com, mamytwink.com, forums Blizzard EU</text>
+    <text x="70" y="1500">• Les chiffres sont des estimations de guides communautaires ; ils varient selon la route et le taux de réussite des crafts.</text>
   </g>
-  <text x="1330" y="1530" font-size="13" fill="var(--doux)" text-anchor="end">BulkaLab · Projet Infographies · forgeron-wow-forever.html</text>
+  <text x="1330" y="1570" font-size="13" fill="var(--doux)" text-anchor="end">BulkaLab · Projet Infographies · images : © Blizzard Entertainment via Wowhead · forgeron-wow-forever.html</text>
 </svg>
 </div>
 </body>

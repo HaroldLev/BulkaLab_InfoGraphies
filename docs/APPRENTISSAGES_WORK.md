@@ -26,8 +26,9 @@ Retours d'expérience de la production « Le métier de forgeron — WoW Forever
 1. Accroche chiffrée obligatoire en en-tête (haut-droite), compétence/unité précisée.
 2. Palette limitée : 1 fond sombre thématique + 2 couleurs d'accent max + neutres.
 3. Maximum 5–7 blocs numérotés, un seul point focal par bloc, ordre de lecture en Z.
-4. Toute donnée chiffrée sourcée et datée en pied de page (source + date + unité).
-5. Livrable = HTML/SVG autonome, publiable tel quel dans `fiches/` + entrée dans `fiches/fiches.json` (id, file, icon, title, subtitle, date, tags).
+4. Toute donnée chiffrée sourcée et datée en pied de page (source + date + unité) — **Wowhead en première source pour tout sujet WoW / WoW Forever** (`wowhead.com/forever/`), guides communautaires en complément.
+5. Infographies WoW : **liens cliquables vers Wowhead** (objets, recettes, guides de spécialisation) + **icônes officielles** servies par le CDN Wowhead (`static.wowhead.com/images/wow/icons/large/...`), archivées localement dans `assets/wowhead/`.
+6. Livrable = HTML/SVG autonome, publiable tel quel dans `fiches/` + entrée dans `fiches/fiches.json` (id, file, icon, title, subtitle, date, tags).
 
 ## Outils privilégiés
 
