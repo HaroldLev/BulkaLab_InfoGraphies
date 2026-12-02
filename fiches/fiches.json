@@ -37,5 +37,70 @@
       "Forge",
       "Guide"
     ]
+  },
+  {
+    "id": "forgeron-armes",
+    "file": "fiches/forgeron-armes.html",
+    "icon": "⚔️",
+    "title": "Forgeron d'armes : les 3 voies",
+    "subtitle": "Épées, haches, marteaux : armes notables, quêtes de maîtres et choix de spé",
+    "date": "2026-12-02",
+    "tags": [
+      "WoW Forever",
+      "Forge",
+      "Armes"
+    ]
+  },
+  {
+    "id": "forgeron-armures",
+    "file": "fiches/forgeron-armures.html",
+    "icon": "🛡️",
+    "title": "Armurier : plaques & mailles",
+    "subtitle": "Sets impérial, thorium, sombrefer — seuils, plans et BiS crafté",
+    "date": "2026-12-02",
+    "tags": [
+      "WoW Forever",
+      "Forge",
+      "Armures"
+    ]
+  },
+  {
+    "id": "forgeron-utilitaires",
+    "file": "fiches/forgeron-utilitaires.html",
+    "icon": "🧰",
+    "title": "Utilitaires de forge",
+    "subtitle": "Pierres à aiguiser, pointes de bouclier, éperons, clés passe-partout",
+    "date": "2026-12-02",
+    "tags": [
+      "WoW Forever",
+      "Forge",
+      "Utilitaires"
+    ]
+  },
+  {
+    "id": "forgeron-legendaires",
+    "file": "fiches/forgeron-legendaires.html",
+    "icon": "⚡",
+    "title": "Armes légendaires en détail",
+    "subtitle": "Thunderfury et Sulfuras : composants complets étape par étape",
+    "date": "2026-12-02",
+    "tags": [
+      "WoW Forever",
+      "Forge",
+      "Légendaire"
+    ]
+  },
+  {
+    "id": "forgeron-leveling",
+    "file": "fiches/forgeron-leveling.html",
+    "icon": "📈",
+    "title": "Itinéraire Forge 1→300",
+    "subtitle": "Paliers, crafts, shopping list et astuces de route",
+    "date": "2026-12-02",
+    "tags": [
+      "WoW Forever",
+      "Forge",
+      "Leveling"
+    ]
   }
 ]
